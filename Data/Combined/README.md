@@ -16,10 +16,10 @@
 
 | 위치 | 주요 내용 |
 |---|---|
-| `Data/integrated/제주공항_최종결합_132열.csv` | **메인**. 항공편별 운항·기상·공항 혼잡·과거 지연·결항·정답·34개 신규 피처 |
-| `EDA/integrated/figures/` | 그래프 21개 (통합 9·신규 2·기상/공항 참고 10) |
-| `EDA/integrated/results/` | 최종 EDA 집계 CSV 3개 |
-| `Code/EDA/integrated/` | 파생변수 생성, EDA 재현, 통합 CSV 점검 Python 코드 및 `requirements.txt` |
+| `Data/제주공항_최종결합_132열.csv` | **메인**. 항공편별 운항·기상·공항 혼잡·과거 지연·결항·정답·34개 신규 피처 |
+| `figures/` | 그래프 21개 (통합 9·신규 2·기상/공항 참고 10) |
+| `results/` | 최종 EDA 집계 CSV 3개 |
+| `Code/EDA/` | 파생변수 생성, EDA 재현, 통합 CSV 점검 Python 코드 및 `requirements.txt` |
 | `docs/최종132열_변수사전.csv` | 132개 변수 의미·단위·사용상 주의 |
 | `docs/물리통계시계열_신규34개변수.csv` | 신규 34개 파생 피처만 별도 정리한 설명표 (**데이터 중복본 아님**) |
 | `docs/노션_최종결합_EDA_정리.md` | 노션에 기록할 수집·결합·파생·검증 및 해석의 한계 |
