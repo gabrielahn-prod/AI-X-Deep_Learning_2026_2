@@ -1,0 +1,31 @@
+# Local source archives
+*.[zZ][iI][pP]
+
+# Raw, processed, and tabular result data
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.npy
+*.npz
+/Data/**/*.json
+
+# Variable dictionaries are documentation
+!/Data/Combined/docs/최종132열_변수사전.csv
+!/Data/Combined/docs/물리통계시계열_신규34개변수.csv
+!/Data/flight/04_변수설명_노션/참고_국내선46열_변수설명.csv
+!/Data/flight/04_변수설명_노션/통합48개변수_설명.csv
+
+# Local environment and generated caches
+.DS_Store
+__MACOSX/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*

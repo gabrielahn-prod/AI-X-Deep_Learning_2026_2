@@ -1,0 +1,49 @@
+﻿변수명,설명,권장 사용 구분,주의사항
+route_scope,제주 출발편 목적지 기준 국내공항행(DOMESTIC) / 해외공항행(INTERNATIONAL),입력 가능/그룹 평가,원본 목적지 분류이며 특수편과 노선 변경 기록은 별도 확인
+api_schedule_scope,"국내선 API 스케줄 수집 여부/범주(국내선 COLLECTED_DOMESTIC, 국제선 NOT_COLLECTED_INTERNATIONAL)",데이터 가용성/검증 관리용,국내선/국제선에 따라 결정되는 값이므로 입력시 중복 정보 및 편향 주의
+scheduled_date,예정 출발 날짜 (YYYY-MM-DD),결합·관리용,모델에 원문 그대로 투입하지 않음
+scheduled_time,"예정 출발시각 (HH:MM, KST 가정)",결합·관리용,모델에 원문 그대로 투입하지 않음
+prediction_cutoff_kst,예측 기준 시각 (예정 출발 1시간 전),결합·관리용,모델에 원문 그대로 투입하지 않음
+train_validation_test_split,시계열 학습/검증/평가 구분,결합·관리용,모델에 원문 그대로 투입하지 않음
+year,연도,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+month,월,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+weekday_mon0,요일 (월요일=0),입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+scheduled_hour,예정 출발 시 (0~23),입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+is_weekend,주말 여부,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+airline_code,항공사 코드,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+airline,항공사명(원자료 검증·표준화),입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+airline_business_model,FSC/LCC/REGIONAL/UNVERIFIED 분류,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+is_fsc,대형항공사 지시자 (미확인은 빈칸),입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+is_lcc,저비용항공사 지시자 (미확인은 빈칸),입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+destination,도착 공항,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+flight_type,여객 등 운항 종류,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+flight_no,항공편 번호,결합·관리용,모델에 원문 그대로 투입하지 않음
+airline_prev30d_flights_n,항공사 이전 30일 총 운항표 기록수,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+airline_prev30d_operated_n,항공사 이전 30일 비결항 기록수,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+airline_prev30d_delay_rate,항공사 이전 30일 실제 운항편 중 지연 비율,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+airline_prev30d_cancel_rate,항공사 이전 30일 운항표 중 취소 비율,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+airline_domestic_prev30d_flights_n,항공사 국내선 이전 30일 총 운항표 기록수,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+airline_domestic_prev30d_operated_n,항공사 국내선 이전 30일 비결항 기록수,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+airline_domestic_prev30d_delay_rate,항공사 국내선 이전 30일 실제 운항편 중 지연 비율,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+airline_domestic_prev30d_cancel_rate,항공사 국내선 이전 30일 운항표 중 취소 비율,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+airline_route_prev30d_flights_n,항공사·노선 이전 30일 총 운항표 기록수,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+airline_route_prev30d_operated_n,항공사·노선 이전 30일 비결항 기록수,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+airline_route_prev30d_delay_rate,항공사·노선 이전 30일 실제 운항편 중 지연 비율,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+airline_route_prev30d_cancel_rate,항공사·노선 이전 30일 운항표 중 취소 비율,입력 후보,결측 처리와 학습 집합만을 이용한 인코딩 필요
+recent_arrivals_1h_count,예측 기준 이전 1시간 유효 도착편 수(실제기록 대리변수),조건부 입력 피처,실시간 도착정보 가용시각 미확인. 기록 누락 가능
+recent_arrivals_1h_delayed_count,예측 기준 이전 1시간 지연 도착편 수,조건부 입력 피처,실시간 도착정보 가용시각 미확인. 기록 누락 가능
+recent_arrivals_1h_delay_rate,예측 기준 이전 1시간 지연 도착편 비율,조건부 입력 피처,실시간 도착정보 가용시각 미확인. 기록 누락 가능
+recent_arrivals_3h_count,예측 기준 이전 3시간 유효 도착편 수(실제기록 대리변수),조건부 입력 피처,실시간 도착정보 가용시각 미확인. 기록 누락 가능
+recent_arrivals_3h_delayed_count,예측 기준 이전 3시간 지연 도착편 수,조건부 입력 피처,실시간 도착정보 가용시각 미확인. 기록 누락 가능
+recent_arrivals_3h_delay_rate,예측 기준 이전 3시간 지연 도착편 비율,조건부 입력 피처,실시간 도착정보 가용시각 미확인. 기록 누락 가능
+api_sched_domestic_departures_same_hour_unambiguous,당일·해당 시간대 API 국내선 예정편수(시각 충돌 없는 그룹),실험적 입력 피처,사후 조회 스케줄이며 당시 공개 가능성 미검증. 누수 위험 점검 필요
+api_sched_passenger_departures_same_hour_unambiguous,당일·해당 시간대 API 국내 여객편 예정편수(충돌 없는 그룹),실험적 입력 피처,사후 조회 스케줄이며 당시 공개 가능성 미검증. 누수 위험 점검 필요
+api_sched_domestic_departures_same_hour_candidates,API 국내선 시각후보별 예정편수(충돌 중복 가능),실험적 입력 피처,사후 조회 스케줄이며 당시 공개 가능성 미검증. 누수 위험 점검 필요
+api_sched_passenger_departures_same_hour_candidates,API 여객편 시각후보별 예정편수(충돌 중복 가능),실험적 입력 피처,사후 조회 스케줄이며 당시 공개 가능성 미검증. 누수 위험 점검 필요
+api_sched_same_hour_conflicted_candidates,해당 시간대 시각충돌 후보 개수,실험적 입력 피처,사후 조회 스케줄이며 당시 공개 가능성 미검증. 누수 위험 점검 필요
+api_sched_domestic_departures_same_day_unambiguous,당일 제주공항 출발 국내선 예정편수(충돌 없는 그룹),실험적 입력 피처,사후 조회 스케줄이며 당시 공개 가능성 미검증. 누수 위험 점검 필요
+api_sched_passenger_departures_same_day_unambiguous,당일 제주공항 출발 국내 여객편 예정편수(충돌 없는 그룹),실험적 입력 피처,사후 조회 스케줄이며 당시 공개 가능성 미검증. 누수 위험 점검 필요
+target_cancelled,"결항 정답: 1=취소, 0=비결항",정답(입력 금지),사후 정보. 결항편 지연시간과 지연 여부는 비어 있음
+target_delayed_if_operated,"운항편 지연 정답: 1=지연,0=정상,결항=빈칸",정답(입력 금지),사후 정보. 결항편 지연시간과 지연 여부는 비어 있음
+target_departure_delay_minutes,"예정-실제 시각 차이로 계산한 지연 분, 사후 정답 후보",정답(입력 금지),사후 정보. 결항편 지연시간과 지연 여부는 비어 있음
+target_delay_minutes_valid,"지연시간 계산 가능 여부(1=가능,0=보류)",정답(입력 금지),사후 정보. 결항편 지연시간과 지연 여부는 비어 있음
