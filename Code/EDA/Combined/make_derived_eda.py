@@ -1,23 +1,28 @@
 #!/usr/bin/env python3
 """추가 파생변수의 탐색적 집계 및 그래프 2종. 기존 19개 그래프는 별도 재현 코드가 생성.
-Usage: python make_derived_eda.py <132열.csv> <EDA_폴더>
+Usage: python make_derived_eda.py <132열.csv> <그래프폴더> [--results <집계폴더>]
 """
 import collections
+import argparse
 import csv
 import datetime as dt
 import math
-import sys
 from pathlib import Path
 from matplotlib import pyplot as plt
 from matplotlib import dates as mdates
-plt.rcParams.update({'font.family':'NanumSquare','axes.unicode_minus':False,'font.size':11})
+from matplotlib import font_manager as fm
+available_fonts={font.name for font in fm.fontManager.ttflist}
+korean_font=next((name for name in ('NanumSquare','Noto Sans CJK KR','NanumGothic','Nanum Gothic','AppleGothic','Malgun Gothic') if name in available_fonts),'sans-serif')
+plt.rcParams.update({'font.family':korean_font,'axes.unicode_minus':False,'font.size':11})
 
 def n(x):
     try:return float(x)
     except (ValueError,TypeError):return None
 
-def build(src,out):
+def build(src,out,results=None):
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
+    results=Path(results) if results is not None else out
+    results.mkdir(parents=True,exist_ok=True)
     day={}; bins=collections.defaultdict(lambda:collections.Counter())
     edges=[(0,0,'0mm'),(0,1,'0~1mm'),(1,3,'1~3mm'),(3,10,'3~10mm'),(10,float('inf'),'10mm 이상')]
     cnt=collections.Counter()
@@ -34,12 +39,12 @@ def build(src,out):
             if cancel is None:continue
             label='10mm 이상' if rain>=10 else ('3~10mm' if rain>=3 else ('1~3mm' if rain>=1 else ('0~1mm' if rain>0 else '0mm')))
             b=bins[label];b['flights']+=1;b['cancels']+=int(cancel)
-    with open(out/'추가_EDA_강수3시간_결항률_국내선.csv','w',encoding='utf-8-sig',newline='') as f:
+    with open(results/'추가_EDA_강수3시간_결항률_국내선.csv','w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f);w.writerow(['3시간 강수량 구간','편수','결항건수','결항률_퍼센트'])
         for b in ['0mm','0~1mm','1~3mm','3~10mm','10mm 이상']:
             x=bins[b]
             w.writerow([b,x['flights'],x['cancels'],round(100*x['cancels']/x['flights'],3) if x['flights'] else ''])
-    with open(out/'추가_EDA_7일이동_일별_지연율.csv','w',encoding='utf-8-sig',newline='') as f:
+    with open(results/'추가_EDA_7일이동_일별_지연율.csv','w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f);w.writerow(['scheduled_date','route_scope','7일이동_지연율_2일시차'])
         for (d,scope),v in sorted(day.items()): w.writerow([d,scope,round(v,6)])
     fig,ax=plt.subplots(figsize=(10,4.5))
@@ -61,4 +66,10 @@ def build(src,out):
     ax.set_title('3시간 누적 강수와 결항률: 국내선 (탐색적 연관성)');ax.grid(axis='y',alpha=.2)
     fig.tight_layout();fig.savefig(out/'추가02_3시간누적강수_결항률.png',dpi=150);plt.close(fig)
     print('derived eda days=',len(day),'rain missing domestic=',cnt['rain_missing_domestic'],{l:dict(bins[l]) for l in labels})
-if __name__=='__main__':build(*sys.argv[1:])
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description='132열 결합본의 파생변수 EDA')
+    parser.add_argument('src')
+    parser.add_argument('out')
+    parser.add_argument('--results',help='집계 CSV 저장 위치 (생략하면 그래프폴더)')
+    args=parser.parse_args()
+    build(args.src,args.out,args.results)

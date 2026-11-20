@@ -10,7 +10,7 @@
 - **출처:** 기상청 기상자료개방포털 공항기상관측(AMOS) 시간자료(제주 182), 한국공항공사 일별 여객 실적(공공데이터포털), 한국공항공사 시간대별 예상 탑승객 API(15167062), 국토교통부 e-AIP RKPC AD 2.12(활주로 진방위)
 - **기상 원본:** AMOS CSV 7개(보충분 포함) → 33,600시간 중 33,578시간 관측 (99.93%), 결측 22시간
 - **메인 CSV:** 기상 피처 33,600행 × 38열 (시간축 키 `dt` + 피처 37개) / 공항 운영 피처 33,600행 × 13열 (날짜 × 시, 국내선)
-- **EDA:** 그래프 10개(기상 7·공항 운영 3), 집계 CSV 8개, 재실행 Python 코드 포함
+- **EDA:** 그래프 10개(기상 7·공항 운영 3), 집계 CSV 8개, 재실행 코드는 Code/EDA/weather/에서 관리
 - **상태:** 항공운항 데이터와 결합 완료 (결합본·통합 EDA는 Data/Combined/)
 
 ## 주요 파일 및 사용 단위
@@ -20,9 +20,9 @@
 | 01_기상공항피처/01_제주공항_기상피처_AMOS_시간별.csv | 메인. 1시간 1행(KST). 풍향·풍속·돌풍(kt), 시정(m), 운고(ft), 기온·이슬점(°C), 기압(hPa), 강수(mm), 활주로별 정풍·측풍(kt), 위험기상 플래그 |
 | 01_기상공항피처/02_제주공항_공항운영피처_국내선_시간별.csv | 메인. 날짜 × 시(0~23) 1행. 예상 탑승객(명/시간·명/일), 전날 실제 여객 lag 피처 |
 | 02_품질검증/ | 검증요약(04), AMOS 결측구간 목록(05) |
-| 03_EDA_최신/ | README, requirements.txt, figures/(10개), results/(집계 CSV 8개 + 실행결과 요약) |
+| 03_EDA_최신/ | README, figures/(10개), results/(집계 CSV 8개 + 실행결과 요약) |
 | 04_변수설명_노션/03_기상공항_변수설명.csv | 기상·공항·결합본 변수 정의, 권장 사용 구분, 주의사항 |
-| 04_변수설명_노션/ | 노션 정리본(08), 그래프 대응표(09), 팀원 공유안내(10) |
+| 04_변수설명_노션/ | [README.md](04_변수설명_노션/README.md): 변수 설명·노션·그래프 대응·공유 기록 통합 |
 | 05_AMOS원본/ | 기상청 AMOS 시간자료 원본 CSV 7개 (cp949) |
 | 06_공항운영_원천정리/ | 일별 여객수 정리본(06), 시간대별 예상 탑승객 정리본(07) |
 
@@ -37,36 +37,9 @@ AMOS 연도별 CSV 병합 → 중복 시각 제거(2024-12-31 보충 파일 2개
 - **위험기상:** 돌풍 측풍 ≥ 25kt, 시정 < 1,600m, 운고 < 500ft, 뇌전, 눈 중 하나.
 - **공항 운영:** 예상 탑승객은 당일·해당 시간대 값, 실제 여객은 전날 이전 값만(lag) 사용.
 
-## GitHub 배치 및 실행
+## 코드와 실행
 
-```
-프로젝트/
-  Code/EDA/weather/03_EDA/   # eda_weather.py, amos_preprocess.py, merge_flights_weather_airport.py, fetch_jeju_hourly_pax.py, requirements.txt
-  Data/weather/               # 이 폴더
-```
-
-프로젝트 최상위 폴더에서 실행:
-
-```bash
-python -m pip install -r Code/EDA/weather/03_EDA/requirements.txt
-
-# 1) AMOS 원본 → 기상 피처 (01·05 파일 재생성)
-python Code/EDA/weather/03_EDA/amos_preprocess.py Data/weather/05_AMOS원본 <출력폴더>
-
-# 2) EDA 그래프 10개 + 집계표
-python Code/EDA/weather/03_EDA/eda_weather.py \
-  --amos Data/weather/01_기상공항피처/01_제주공항_기상피처_AMOS_시간별.csv \
-  --daily Data/weather/06_공항운영_원천정리/06_제주공항_일별여객수_정리본.csv \
-  --hourly Data/weather/06_공항운영_원천정리/07_제주공항_시간대별_예상탑승객_정리본.csv \
-  --out Data/weather/03_EDA_최신/figures --results Data/weather/03_EDA_최신/results
-
-# 3) 항공운항 48열 CSV와 결합 → 98열 결합본
-python Code/EDA/weather/03_EDA/merge_flights_weather_airport.py <01_국내국제선_전체여객편_기상결합용.csv> \
-  Data/weather/01_기상공항피처/01_제주공항_기상피처_AMOS_시간별.csv \
-  Data/weather/01_기상공항피처/02_제주공항_공항운영피처_국내선_시간별.csv <출력CSV>
-```
-
-2)에 `--merged <98열 결합본>`을 추가하면 통합 EDA 그래프 c01~c09도 함께 생성됩니다(Data/Combined/figures와 동일). 1)의 결과는 01 파일과 값이 완전히 같음을 확인했습니다.
+설치·전처리·98열 결합·기상 및 통합 EDA 명령은 [Code/EDA/weather/README.md](../../Code/EDA/weather/README.md)에 정리했습니다.
 
 ## 모델링 및 결합 전 필독 주의사항
 
@@ -96,11 +69,6 @@ AMOS 결측 22시간(2023-05-11 16시간, 2025-11-19 3시간, 기타 3시간)은
 **저장소 주의**
 API 인증키는 업로드하지 마세요. `fetch_jeju_hourly_pax.py`의 인증키 자리는 비워 두었습니다.
 
-## 자료 내역
+## 상세 기록
 
-- 01_기상공항피처/: 기상 피처, 공항 운영 피처 메인 CSV
-- 02_품질검증/: 검증요약, AMOS 결측구간
-- 03_EDA_최신/: EDA 그래프·집계표
-- 04_변수설명_노션/: 변수설명 및 노션 기록
-- 05_AMOS원본/: 기상청 AMOS 원본 CSV
-- 06_공항운영_원천정리/: 일별 여객수·시간대별 예상 탑승객 정리본
+[변수 설명·수집·EDA 상세 기록](04_변수설명_노션/README.md)에서 기존 노션과 공유 안내를 확인합니다. 이전 98열 공유본에 관한 설명은 작업 이력이며, 현재 최종본은 132열입니다.

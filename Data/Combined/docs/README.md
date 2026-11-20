@@ -1,3 +1,17 @@
+# 최종 결합 변수사전과 상세 기록
+
+현재 데이터 경로·품질·한계는 [결합 데이터 README](../README.md), 실행은 [Combined 코드 README](../../../Code/EDA/Combined/README.md)를 확인하세요.
+
+- [최종 132열 변수사전](최종132열_변수사전.csv): 전체 열 설명
+- [신규 34개 변수 설명](물리통계시계열_신규34개변수.csv): 파생변수만 따로 설명한 사전이며 추가 병합용 데이터가 아닙니다.
+
+## 이전 작업 기록
+
+아래는 기존 공유·노션 문서를 내용 손실 없이 모은 기록입니다. 이전 파일명·경로·수치는 당시 기준이며, 실행 명령과 최신 상태는 위에 연결한 현재 README를 기준으로 확인하세요.
+
+<details>
+<summary>노션_최종결합_EDA_정리</summary>
+
 # 제주공항 항공운항·기상·공항 운영 데이터 최종 결합 및 EDA
 
 ## 1. 작업 개요
@@ -88,3 +102,5 @@ README.md
 **팀 전체에는 이 최종 통합본만 공유한다.** 원천 자료·중간 결합본·시차 비교본은 포함하지 않았으며, 원천자료 재현 시에는 개별 데이터 저장소에서 확인한다.
 
 **참고 출처:** [항공정보포털](https://www.airportal.go.kr/airport/liveAirplaneAir.do) · [한국공항공사 스케줄 API](https://www.data.go.kr/data/15158949/openapi.do) · [국토교통부 e-AIP](https://aim.koca.go.kr/eaipPub/Package/history-en-GB.html?language=ko_KR)
+
+</details>

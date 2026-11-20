@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """제주공항 국내선·국제선 출발 여객편 EDA 재현 스크립트.
 
-원본 데이터는 읽기만 하며 결과는 flight/figures, flight/results에 저장한다.
-실행: python flight/eda_flight.py
+원본 데이터는 읽기만 하며 결과는 Data/flight/03_EDA_최신/ 아래 figures, results에 저장한다.
+실행: python Code/EDA/flight/eda_flight.py
 외부 패키지: matplotlib (집계는 Python 표준 csv만 사용)
 """
 from __future__ import annotations
@@ -241,14 +241,14 @@ def reason_charts(counter: dict, delay_totals: Counter, figs: Path, results: Pat
 
 
 def parse_args():
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[3]
     parser = argparse.ArgumentParser(description="제주공항 국내선·국제선 EDA 일괄 실행")
-    parser.add_argument("--data", type=Path, default=root / "Data" / "flight" / MAIN_NAME,
+    parser.add_argument("--data", type=Path, default=root / "Data" / "flight" / "01_팀원에게전달_1" / MAIN_NAME,
                         help="최신 통합 피처 CSV 경로")
-    parser.add_argument("--raw", type=Path, default=root / "Data" / "flight" / RAW_NAME,
+    parser.add_argument("--raw", type=Path, default=root / "Data" / "flight" / "05_항공운항데이터_원본" / RAW_NAME,
                         help="출발 원본 통합 CSV 경로(지연원인 분석용)")
-    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent,
-                        help="결과 상위 폴더. 기본값: flight/")
+    parser.add_argument("--output", type=Path, default=root / "Data" / "flight" / "03_EDA_최신",
+                        help="결과 상위 폴더. 기본값: Data/flight/03_EDA_최신/")
     parser.add_argument("--min-sample", type=int, default=1000,
                         help="항공사·목적지 지연율 비교 최소 운항편수(기본 1000)")
     return parser.parse_args()

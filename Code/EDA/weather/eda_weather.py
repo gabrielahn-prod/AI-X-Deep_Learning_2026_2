@@ -1,14 +1,12 @@
-"""제주공항 기상·공항 운영 EDA (그래프 + 집계표). 결합본을 주면 통합 EDA 그래프 c01~c09도 생성
-
-그래프: w01~w07(기상), a01~a03(공항 운영), c01~c09(통합, --merged 필요)
-집계표: --results 폴더에 CSV로 저장
+"""제주공항 기상·공항·통합 EDA 공통 코드 (그래프 최대 19개 + 집계표).
+Combined 수정본의 결측 처리·관측 공백 처리를 통합했으며 CSV는 --results에 저장한다.
 
 사용:
-  python make_figures.py --amos 01_제주공항_기상피처_AMOS_시간별.csv \
+  python Code/EDA/weather/eda_weather.py --amos 01_제주공항_기상피처_AMOS_시간별.csv \
       --daily 06_제주공항_일별여객수_정리본.csv --hourly 07_제주공항_시간대별_예상탑승객_정리본.csv \
-      --merged jeju_flights_weather_airport.csv --out figures
+      --merged <결합CSV> --out <그래프폴더> --results <집계폴더>
   (--merged 를 빼면 통합 EDA 그래프 c01~c09는 건너뜀)
-필요 글꼴: Noto Sans CJK KR (없으면 matplotlib 기본 글꼴로 대체되어 한글이 깨질 수 있음)
+사용 가능한 한글 글꼴을 자동 선택한다. 한글 글꼴이 없으면 기본 글꼴로 대체한다.
 """
 import argparse, os
 ap=argparse.ArgumentParser(); ap.add_argument('--amos',required=True); ap.add_argument('--daily',required=True); ap.add_argument('--hourly',required=True)
@@ -17,7 +15,9 @@ import pandas as pd, numpy as np, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image
-plt.rcParams.update({'font.family':'Noto Sans CJK KR','axes.unicode_minus':False,'axes.spines.top':False,'axes.spines.right':False,
+available_fonts={font.name for font in fm.fontManager.ttflist}
+korean_font=next((name for name in ('NanumSquare','Noto Sans CJK KR','NanumGothic','Nanum Gothic','AppleGothic','Malgun Gothic') if name in available_fonts),'sans-serif')
+plt.rcParams.update({'font.family':korean_font,'axes.unicode_minus':False,'axes.spines.top':False,'axes.spines.right':False,
  'axes.edgecolor':'#b8b7b2','axes.labelcolor':'#52514e','xtick.color':'#52514e','ytick.color':'#52514e','axes.grid':True,'grid.color':'#ecebe7','grid.linewidth':0.8,'figure.facecolor':'#fcfcfb','axes.facecolor':'#fcfcfb','font.size':11})
 C=['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4']
 w=pd.read_csv(A.amos,parse_dates=['dt']); w=w[~w.is_missing_hour].copy()
@@ -45,8 +45,8 @@ for k,v in out.items(): print(k, v)
 w=w  # 기상 EDA 수치 출력 끝
 
 def save(fig,name):
-    fig.savefig(f'{OUT}/{name}.png',dpi=100,bbox_inches='tight'); plt.close(fig)
-    im=Image.open(f'{OUT}/{name}.png').convert('RGB').quantize(64); im.save(f'{OUT}/{name}.png',optimize=True)
+    fig.savefig(f"{OUT}/{name}.png",dpi=100,bbox_inches='tight'); plt.close(fig)
+    im=Image.open(f"{OUT}/{name}.png").convert('RGB').quantize(64); im.save(f"{OUT}/{name}.png",optimize=True)
 def lines(df,x,title,xl,fname,xt):
     fig,ax=plt.subplots(figsize=(8.4,4))
     for i,k in enumerate(S):
@@ -62,9 +62,9 @@ ax.set_theta_zero_location('N'); ax.set_theta_direction(-1); ax.set_xticks(th[::
 for b in (58.46,238.47): ax.plot([np.deg2rad(b)]*2,[0,dd.max()*1.1],color=C[1],lw=2)
 ax.set_rlabel_position(200); ax.set_yticks([4,8,12]); ax.tick_params(axis='y',labelsize=8); ax.set_title('풍향 빈도 (%)  주황선: 활주로 07/25',fontsize=11,pad=14)
 ax2=fig.add_subplot(122); r=w.rwy_est.value_counts(normalize=True)*100
-ax2.bar(['RWY 07','RWY 25'],[r.get(7,0),r.get(25,0)],color=[C[0],C[2]],width=0.5); ax2.set_ylim(0,70); ax2.set_ylabel('비율 (%)'); ax2.set_title('정풍 기준 추정 사용 활주로',loc='left',fontsize=11)
+ax2.bar(['RWY 07','RWY 25'],[r.get(7,0),r.get(25,0)],color=[C[0],C[2]],width=0.5); ax2.set_ylim(0,70); ax2.set_ylabel('비율 (%)'); ax2.set_title('풍향 기반 활주로 방향 추정 (실제 사용 기록 아님)',loc='left',fontsize=11)
 for i,v in enumerate([r.get(7,0),r.get(25,0)]): ax2.text(i,v+1.5,f'{v:.1f}%',ha='center',color='#0b0b0b')
-fig.subplots_adjust(wspace=0.5); save(fig,'w03_풍향분포_사용활주로')
+fig.subplots_adjust(wspace=0.5); save(fig,'w03_풍향분포_활주로방향추정')
 # w04 crosswind distribution
 fig,ax=plt.subplots(figsize=(8.4,4)); bins=np.arange(0,46,1)
 ax.hist(w.crosswind,bins=bins,color=C[0],alpha=.85,label='평균풍 측풍',edgecolor='#fcfcfb',lw=.5); ax.hist(w.gust_crosswind,bins=bins,histtype='step',color=C[1],lw=2,label='돌풍 반영 측풍')
@@ -132,16 +132,17 @@ if not A.merged:
     print('--merged 없음: c01~c09 건너뜀'); raise SystemExit
 INK='#2b2a28'
 m=pd.read_csv(A.merged,low_memory=False)
-D=m[m.route_scope=='DOMESTIC'].copy()
+D=m[(m.route_scope=='DOMESTIC') & m.wx_obs_dt.notna()].copy()
+print('통합 EDA 국내선: 기상 결합 편', len(D), ' / 기상 미결합 제외',int(((m.route_scope=='DOMESTIC')&m.wx_obs_dt.isna()).sum()))
 H=['fx_strongxw','fx_lowvis','fx_lowceil','fx_snow','fx_ts']
 for c in H+['fx_rain','fx_fog']: D['wx_'+c]=D['wx_'+c].map({True:1,False:0,'True':1,'False':0})
 D['haz']=D[['wx_'+c for c in H]].max(axis=1).fillna(0).astype(bool)
-wh=w[['dt','haz']].copy(); wh['ep']=(wh.haz!=wh.haz.shift()).cumsum(); L=wh[wh.haz].groupby('ep').size(); wh['eplen']=wh.ep.map(L).where(wh.haz)
+wh=w[['dt','haz']].copy(); wh['ep']=((wh.haz!=wh.haz.shift()) | (wh.dt.diff()!=pd.Timedelta(hours=1))).cumsum(); L=wh[wh.haz].groupby('ep').size(); wh['eplen']=wh.ep.map(L).where(wh.haz)
 D['obs']=pd.to_datetime(D.wx_obs_dt); D=D.merge(wh[['dt','eplen']].rename(columns={'dt':'obs'}),on='obs',how='left')
 D['epcat']=pd.cut(D.eplen,[0,2,5,100],labels=['1~2h','3~5h','6h+']).cat.add_categories('없음').fillna('없음')
 D['cong']=pd.qcut(D.ap_exp_dep_hh_pm1,3,labels=['낮음','중간','높음'])
 D['hb']=pd.cut(D.scheduled_hour,[-1,9,12,16,19,24],labels=['~09','10~12','13~16','17~19','20~'])
-D['drop']=D.ap_pax_ratio_lag1<0.8
+# 전날 여객 비율은 결측이 많으므로 여기서 NaN<0.8로 분류하지 않음. c09에서 유효 표본만 따로 추림.
 wd2=w.assign(date=(w.dt-pd.Timedelta(hours=1)).dt.strftime('%Y-%m-%d')).groupby('date').haz.sum()
 DAILY=D.groupby('scheduled_date').agg(n=('target_cancelled','size'),cancel=('target_cancelled','mean'),delay=('target_delayed_if_operated','mean')).join(wd2.rename('hh'))
 D['ym']=D.scheduled_date.str[:7]
@@ -170,7 +171,7 @@ for ax,col,t,clr in [(axs[0],'c','결항률',C[1]),(axs[1],'d','지연률 (운�
     vals=R.loc[order,col]; cols=['#b8b7b2' if i==0 else clr for i in range(len(order))]
     b=ax.barh(range(len(order)),vals,color=cols,height=0.6); ax.set_xlim(0,vals.max()*1.2); lab(ax,b,horiz=True); ax.set_title(t,loc='left',fontsize=11); ax.grid(axis='y',visible=False); ax.set_xlabel('%')
 axs[0].set_yticks(range(len(order))); axs[0].set_yticklabels(order)
-fig.suptitle('예측 시점 기상 조건별 결항률·지연률 (국내선 301,109편)',x=0.02,ha='left',fontsize=13); fig.tight_layout(); save(fig,'c01_기상조건별_결항지연률')
+fig.suptitle('예측 시점 기상 조건별 결항률·지연률 (국내선 기상 결합 편)',x=0.02,ha='left',fontsize=13); fig.tight_layout(); save(fig,'c01_기상조건별_결항지연률')
 # c02 gust crosswind bins
 x=agg(D.groupby(pd.cut(D.wx_gust_crosswind,[-1,10,15,20,25,30,35,100]))); lbl=['10 이하','10~15','15~20','20~25','25~30','30~35','35 초과']
 fig,axs=plt.subplots(1,2,figsize=(10,3.9))
@@ -220,13 +221,20 @@ axs[1].set_xticks(xi[::3]); axs[1].set_xticklabels(mo.ym[::3],rotation=0,fontsiz
 fig.suptitle(f'월별 결항률과 위험기상 시간 (월 단위 상관 {mo.cancel.corr(mo.hh):.2f})',x=0.02,ha='left',fontsize=13); fig.tight_layout(); save(fig,'c08_월별결항률_위험기상시간')
 print(R.round(2))
 
-# c09 day-after drop x hazard
-x=agg(D.groupby(['drop','haz'])).reset_index(); xi=np.arange(2)
+# c09: 원래 코드는 NaN<0.8을 False로 간주해 77,654건을 정상 상태에 합산했음.
+# 전날 실제여객 비율이 있는 편만 분석하고, 기상 미결합 편도 제외.
+D9=D.loc[D.ap_pax_ratio_lag1.notna()].copy()
+D9['drop']=D9.ap_pax_ratio_lag1.lt(0.8)
+x=agg(D9.groupby(['drop','haz'])).reset_index()
+x.to_csv(f'{RES}/c09_수정_집계.csv', index=False, encoding='utf-8-sig')
+print('c09 유효 표본:',len(D9),'/ 원래 국내선 전체',int((m.route_scope=='DOMESTIC').sum()), '결측 제외',int((m.route_scope=='DOMESTIC').sum()-len(D9)))
+print('c09 그룹별 개수:\n',x[['drop','haz','n']].to_string(index=False))
+xi=np.arange(2)
 fig,axs=plt.subplots(1,2,figsize=(10,3.9))
 for ax,col,t in [(axs[0],'cancel','결항률'),(axs[1],'delay','지연률')]:
-    a=x[~x.haz][col].values; h=x[x.haz][col].values
+    a=x[~x.haz].set_index('drop')[col].reindex([False,True]).values; h=x[x.haz].set_index('drop')[col].reindex([False,True]).values
     b1=ax.bar(xi-0.2,a,0.38,color=C[0],label='위험기상 없음'); b2=ax.bar(xi+0.2,h,0.38,color=C[1],label='위험기상'); ax.set_ylim(0,max(a.max(),h.max())*1.15); lab(ax,b1); lab(ax,b2)
-    ax.set_xticks(xi); ax.set_xticklabels(['평상시','전날 여객 급감\n(실제÷예상 < 0.8)']); ax.set_title(t,loc='left',fontsize=11); ax.grid(axis='x',visible=False); ax.set_ylabel('%')
-axs[0].legend(frameon=False,loc='upper left'); fig.suptitle('전날 여객 급감 여부 × 위험기상 결항률·지연률',x=0.02,ha='left',fontsize=13); fig.tight_layout(); save(fig,'c09_전날여객급감x위험기상')
+    ax.set_xticks(xi); ax.set_xticklabels(['전날 여객 급감 아님','전날 여객 급감\n(실제÷예상 < 0.8)']); ax.set_title(t,loc='left',fontsize=11); ax.grid(axis='x',visible=False); ax.set_ylabel('%')
+axs[0].legend(frameon=False,loc='upper left'); fig.suptitle('전날 여객 급감 여부 × 위험기상 (여객비율 관측된 편만)',x=0.02,ha='left',fontsize=13); fig.tight_layout(); save(fig,'c09_전날여객급감x위험기상')
 
 print('완료:',sorted(os.listdir(OUT)))

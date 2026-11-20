@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """최종결합 132열 CSV의 기본 구조 및 핵심 결측·정답 차이 검사(표준 라이브러리만 필요).
-사용: python Code/EDA/integrated/check_final_csv.py Data/integrated/제주공항_최종결합_132열.csv
+사용: python Code/EDA/Combined/check_final_csv.py [132열 CSV 경로]
 이 검사는 외부 자료의 실제 공개시각과 공식 지연 정답까지 보증하지 않습니다.
 """
 import csv,sys,datetime as dt
 from collections import Counter
 from pathlib import Path
 
-p=Path(sys.argv[1] if len(sys.argv)>1 else 'Data/integrated/제주공항_최종결합_132열.csv')
+root=Path(__file__).resolve().parents[3]
+p=Path(sys.argv[1]) if len(sys.argv)>1 else root/'Data/Combined/Data/제주공항_최종결합_132열.csv'
 expected={'DOMESTIC':301109,'INTERNATIONAL':31397}
 counts=Counter(); seen=set(); cols=None
 with p.open(encoding='utf-8-sig',newline='') as f:
