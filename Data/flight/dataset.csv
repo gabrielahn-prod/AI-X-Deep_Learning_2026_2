@@ -1,4 +1,4 @@
-﻿id,schd_date,direction,flight_number,airline_code,airline,category,other_airport_code,other_airport_name,plan_time,actual_time,mask,status,delay_min,cause
+﻿id,schd_date,direction,flight_number,airline_code,airline,category,counterpart_airport_code,counterpart_airport_name,schd_time,actual_time,mask,status,delay_min,cause
 20230101DOZ89000635,2023-01-01,departure,OZ8900,OZ,아시아나항공,domestic,GMP,서울/김포,06:35,06:33,False,on_time,-2,
 20230101DKE11180700,2023-01-01,departure,KE1118,KE,대한항공,domestic,GMP,서울/김포,07:00,07:02,False,on_time,2,
 20230101DOZ89020700,2023-01-01,departure,OZ8902,OZ,아시아나항공,domestic,GMP,서울/김포,07:00,06:56,False,on_time,-4,
