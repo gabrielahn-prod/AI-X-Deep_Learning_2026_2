@@ -11,6 +11,7 @@
 | 분석 코드·실행 순서 | [Code/EDA/README.md](Code/EDA/README.md) |
 | Combined 코드 역할·중복 점검 | [Code/EDA/Combined/README.md](Code/EDA/Combined/README.md) |
 | 모델링 담당·진행 상태 | [Code/model/README.md](Code/model/README.md) |
+| 05:30 Transformer 모델·입력 | [Code/model/transformer/README.md](Code/model/transformer/README.md), [Data/model/README.md](Data/model/README.md) |
 
 ## 폴더 구조와 정리 기준
 
@@ -20,11 +21,13 @@ Code/
     flight/          # 항공운항 EDA 코드·의존성
     weather/         # 기상 전처리·결합·공통 EDA 코드·의존성
     Combined/        # 최종 132열 생성·검사·파생 EDA 코드·의존성
-  model/             # 모델 학습·평가 (현재 코드 없음)
+  model/             # 모델 학습·평가
+    transformer/     # 05:30 Transformer 하루 인코더 코드·설계서
 Data/
   flight/            # 항공운항 원본·피처·검증·EDA 결과
   weather/           # 기상·공항 운영 원본·피처·검증·EDA 결과
   Combined/          # 최종 결합 CSV·변수사전·EDA 결과
+  model/             # 05:30 Transformer 입력 벡터
 ```
 
 - **데이터·그래프·집계 결과는 `Data/`, 실행 코드·의존성은 `Code/`에 둡니다.**
