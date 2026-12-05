@@ -1,5 +1,7 @@
 # 05:30 Transformer 입력 벡터 (`dl_inputs.csv.gz`)
 
+선택된 출발 T-60 XGBoost 가중치·설정·평가는 [best/XGBoost/README.md](best/XGBoost/README.md)에 있습니다. 이 입력을 공통 피처로 사용하고, [입력 생성 코드](../../Code/model/XGBoost/README.md)로 최근 운항 정보를 추가합니다. 전체 실험 결과인 `results/XGBoost/`는 로컬에 보존하며 Git에서 제외합니다.
+
 [Transformer 하루 인코더](../../Code/model/transformer/README.md)가 읽는 항공편별 입력입니다. 운항일 당일 **05:30 KST**에 알 수 있는 정보만 씁니다.
 
 ## 파일 요약

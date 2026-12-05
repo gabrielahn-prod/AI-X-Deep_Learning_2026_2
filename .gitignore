@@ -30,3 +30,27 @@ __pycache__/
 venv/
 .env
 .env.*
+
+# Generated XGBoost checkpoints, predictions and evaluation reports
+/Data/model/results/XGBoost/
+
+# Local experiment scripts and notes retained during model cleanup
+/.local/experiments/
+
+# Publish only the reviewed best-model bundle (including its JSON metadata).
+# Other checkpoints and newly generated files remain local.
+*.ubj
+/Data/model/best/*
+!/Data/model/best/XGBoost/
+/Data/model/best/XGBoost/*
+!/Data/model/best/XGBoost/README.md
+!/Data/model/best/XGBoost/artifact.json
+!/Data/model/best/XGBoost/cancel.ubj
+!/Data/model/best/XGBoost/delay.ubj
+!/Data/model/best/XGBoost/minutes.ubj
+!/Data/model/best/XGBoost/training_results.json
+!/Data/model/best/XGBoost/selection.json
+!/Data/model/best/XGBoost/evaluation_lag0.json
+!/Data/model/best/XGBoost/evaluation_lag10.json
+!/Data/model/best/XGBoost/data_audit.json
+!/Data/model/best/XGBoost/manifest.json

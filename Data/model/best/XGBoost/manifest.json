@@ -1,0 +1,43 @@
+{
+  "model": "CJU departure T-60 XGBoost: recent operations + airline arrivals + departure backlog",
+  "source_run": "Data/model/results/XGBoost/departure_t60/tuning/backlog/airline_with_backlog",
+  "selection": "Existing validation selection: lowest daily delay-rate MAE, 2026-03-14 through 2026-04-25",
+  "files": {
+    "artifact.json": {
+      "sha256": "d41d1e5dbb547de3a61b43264e096a4cdbd2f27de88013b34d62fbdf45e75ade",
+      "bytes": 23099
+    },
+    "cancel.ubj": {
+      "sha256": "88372e1cb274b7f70b6531c63f3710a7736d966be7f82b61ec8e9cd6e84fda57",
+      "bytes": 401815
+    },
+    "data_audit.json": {
+      "sha256": "bb1831e7fd5feb62eb2063920eeff1e8ad5ef281dca1d3254e888d46281e3fdb",
+      "bytes": 1683
+    },
+    "delay.ubj": {
+      "sha256": "854bcde9d9300bab2a8c33fcb4992b3906dae18bc9dc1e0b2ddeb7529a62611f",
+      "bytes": 919951
+    },
+    "evaluation_lag0.json": {
+      "sha256": "a73b2d0b5aa2f1a5d1fccd06caec438c53caed39cf555ff7701fe02d10a5830d",
+      "bytes": 8757
+    },
+    "evaluation_lag10.json": {
+      "sha256": "3c7f68713c9c0c65a783e3e559041e33ce83dce5da9c9ab144b7bb3b1c31151a",
+      "bytes": 8738
+    },
+    "minutes.ubj": {
+      "sha256": "d0a83b511431c3007c150a9765db717bb70a9d1f73e30401836af833024279ca",
+      "bytes": 230495
+    },
+    "selection.json": {
+      "sha256": "dccc254c860d13e67b574294c183f5ae0ca39e7a9bcb08bc8077754a12072c77",
+      "bytes": 4275
+    },
+    "training_results.json": {
+      "sha256": "f5a62be4a8129b1d48f5bb2cffee6c2ec4fbb39df6de2ccdf38e6cb1e524c905",
+      "bytes": 35867
+    }
+  }
+}

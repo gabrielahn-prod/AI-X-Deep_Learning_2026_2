@@ -1,0 +1,39 @@
+{
+  "departure_rows": 339956,
+  "cohort_rows": 339144,
+  "labelled_rows": 331764,
+  "early_cutoffs_excluded": 812,
+  "already_departed_excluded_after_0530": 0,
+  "forecast": "Same 05:30-available forecast vintage for both variants; time-of-flight forecast retained",
+  "events": "Schedule plus validated signed delay reproduces the recorded actual time. Availability is assumed to equal event time plus the specified lag.",
+  "schedule": "Historical reconstructed schedule; no per-flight T-60 snapshots available",
+  "event_lag_minutes": 0,
+  "cutoff_rule": "Windows use event time plus reporting lag, inclusive start and exclusive cutoff",
+  "trend": "Recent 30-minute delay rate minus the preceding 30-minute rate; missing if either window is empty",
+  "airline": "Arrival count and delay rate over 60 minutes for the target departure's airline code",
+  "departure_backlog": "Scheduled departures 15 to 60 minutes before cutoff, inclusive, without a reliable departure confirmation strictly before cutoff",
+  "labels": "Existing status, delayed is more than 15 minutes where delay minutes are reliable",
+  "dynamic_columns": [
+    "t60_arr_30m_count",
+    "t60_arr_30m_delayed",
+    "t60_arr_30m_rate",
+    "t60_arr_60m_count",
+    "t60_arr_60m_delayed",
+    "t60_arr_60m_rate",
+    "t60_dep_30m_count",
+    "t60_dep_30m_delayed",
+    "t60_dep_30m_rate",
+    "t60_dep_60m_count",
+    "t60_dep_60m_delayed",
+    "t60_dep_60m_rate",
+    "t60_arr_delay_rate_change_30m",
+    "t60_dep_delay_rate_change_30m",
+    "t60_airline_arr_60m_count",
+    "t60_airline_arr_60m_rate",
+    "t60_dep_overdue_count_15_60m"
+  ],
+  "event_rows": {
+    "departure": 329452,
+    "arrival": 327736
+  }
+}

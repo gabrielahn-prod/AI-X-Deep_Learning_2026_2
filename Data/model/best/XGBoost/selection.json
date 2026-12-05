@@ -1,0 +1,147 @@
+{
+  "feature": "t60_dep_overdue_count_15_60m",
+  "criterion": "Lowest daily delay MAE in validation threshold window",
+  "validation_dates": [
+    "2026-03-14",
+    "2026-04-25"
+  ],
+  "validation_results": [
+    {
+      "model": "airline_with_backlog",
+      "days": 43,
+      "flights": 9974,
+      "daily_delay_mae_pp": 4.139069840537017,
+      "flight_delay_ap": 0.5390287878358827,
+      "actual_delay_pct": 22.568678564267096,
+      "predicted_delay_pct": 21.619694363702624,
+      "actual_40pct_or_more": {
+        "days": 4,
+        "actual_pct": 52.51769042679313,
+        "predicted_pct": 45.61343210647121,
+        "daily_mae_pp": 6.904258320321913
+      }
+    },
+    {
+      "model": "airline_20261204_010432",
+      "days": 43,
+      "flights": 9974,
+      "daily_delay_mae_pp": 4.305502864267358,
+      "flight_delay_ap": 0.5340078555878585,
+      "actual_delay_pct": 22.568678564267096,
+      "predicted_delay_pct": 21.47303026422699,
+      "actual_40pct_or_more": {
+        "days": 4,
+        "actual_pct": 52.51769042679313,
+        "predicted_pct": 45.20521471547004,
+        "daily_mae_pp": 7.312475711323076
+      }
+    }
+  ],
+  "selected_on_validation": "airline_with_backlog",
+  "holdout_dates": [
+    "2026-04-26",
+    "2026-11-20"
+  ],
+  "holdout_results": [
+    {
+      "reporting_lag_minutes": 0,
+      "model": "airline",
+      "days": 209,
+      "flights": 50305,
+      "daily_delay_mae_pp": 3.9464546230131514,
+      "flight_delay_ap": 0.561447590948403,
+      "actual_delay_pct": 21.98986184275917,
+      "predicted_delay_pct": 21.46451985798827,
+      "cancellation_ap": 0.14493223513460918,
+      "actual_40pct_or_more": {
+        "days": 19,
+        "actual_pct": 48.98146801168311,
+        "predicted_pct": 40.409471334714,
+        "daily_mae_pp": 8.571996676969105
+      }
+    },
+    {
+      "reporting_lag_minutes": 0,
+      "model": "airline_with_backlog",
+      "days": 209,
+      "flights": 50305,
+      "daily_delay_mae_pp": 3.926872294360326,
+      "flight_delay_ap": 0.5621627050232623,
+      "actual_delay_pct": 21.98986184275917,
+      "predicted_delay_pct": 21.319766502272536,
+      "cancellation_ap": 0.31278402207920214,
+      "actual_40pct_or_more": {
+        "days": 19,
+        "actual_pct": 48.98146801168311,
+        "predicted_pct": 40.06643033393639,
+        "daily_mae_pp": 8.915037677746708
+      }
+    },
+    {
+      "reporting_lag_minutes": 10,
+      "model": "airline",
+      "days": 209,
+      "flights": 50305,
+      "daily_delay_mae_pp": 3.972500939395576,
+      "flight_delay_ap": 0.5530347642453017,
+      "actual_delay_pct": 21.98986184275917,
+      "predicted_delay_pct": 21.702713282843256,
+      "cancellation_ap": 0.13561312484518653,
+      "actual_40pct_or_more": {
+        "days": 19,
+        "actual_pct": 48.98146801168311,
+        "predicted_pct": 40.38597506782144,
+        "daily_mae_pp": 8.595492943861661
+      }
+    },
+    {
+      "reporting_lag_minutes": 10,
+      "model": "airline_with_backlog",
+      "days": 209,
+      "flights": 50305,
+      "daily_delay_mae_pp": 3.8741679919182817,
+      "flight_delay_ap": 0.554307338421282,
+      "actual_delay_pct": 21.98986184275917,
+      "predicted_delay_pct": 22.220965578509496,
+      "cancellation_ap": 0.3003869482765943,
+      "actual_40pct_or_more": {
+        "days": 19,
+        "actual_pct": 48.98146801168311,
+        "predicted_pct": 41.23510649437067,
+        "daily_mae_pp": 7.7463615173124305
+      }
+    }
+  ],
+  "reporting_lag": "Shift the availability of recorded departures/arrivals by the specified minutes and keep trained models fixed.",
+  "paired_bootstrap": {
+    "block_days": 7,
+    "draws": 1000,
+    "intervals": [
+      {
+        "reporting_lag_minutes": 0,
+        "ap_delta_ci95": [
+          -0.0014402001302171313,
+          0.003694285923483079
+        ],
+        "daily_mae_delta_pp_ci95": [
+          -0.0998553300710789,
+          0.06503449722929697
+        ]
+      },
+      {
+        "reporting_lag_minutes": 10,
+        "ap_delta_ci95": [
+          -0.0011517048502915378,
+          0.004042114370709782
+        ],
+        "daily_mae_delta_pp_ci95": [
+          -0.19120051582727765,
+          -0.008893065935554768
+        ]
+      }
+    ]
+  },
+  "new_feature_delay_split_gain": [
+    106.52202606201172
+  ]
+}

@@ -20,6 +20,7 @@ import argparse
 import copy
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -29,12 +30,13 @@ import torch.nn.functional as F
 from sklearn.metrics import average_precision_score, log_loss, precision_recall_curve
 from torch import nn
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from probability_metrics import EXCLUDED_DAYS, MASKED_SHARE, cancellation_by_day, probability_metrics
+
 ROOT = Path(__file__).resolve().parents[3]
 FLIGHTS = ROOT / "Data/flight/dataset.csv"  # labels and timetable (Data/flight/README.md)
 INPUTS = ROOT / "Data/model/dl_inputs.csv.gz"  # input vectors (Data/model/README.md)
 OUT = ROOT / "Data/model/results"
-EXCLUDED_DAYS = {"2025-01-11", "2025-02-15", "2025-03-09"}  # airline-days missing at the source (AGENTS.md)
-MASKED_SHARE = 0.10  # days with this share of flights lacking an outcome are not scored (design §9)
 SPLITS = {"main": [("main", "2023-01-01", "2026-01-01", "2026-11-01", "2026-11-30")],  # train from, valid from,
           # Whole years so every season is in training, validation and test; 2024 has no full year before it to split.
           "rolling": [(str(y), "2023-01-01", f"{y - 1}-01-01", f"{y}-01-01", f"{y}-12-31") for y in (2025, 2026)]}
@@ -396,17 +398,8 @@ def clean(x):
 
 def evaluate(p, y, dates, c_hat_by_day, rng, alerts=ALERTS):
     """p: (n, 3) in (cancel, delay, on time); y: 0 on time, 1 delayed, 2 cancelled; only scored flights."""
-    cls = np.stack([p[:, 2], p[:, 1], p[:, 0]], 1)  # (on time, delayed, cancelled) for log loss labels 0, 1, 2
-    cls = np.clip(cls, 1e-7, 1)
-    cls = cls / cls.sum(1, keepdims=True)
-
-    def ap(pos, score):  # undefined without positives (sklearn would return 0), e.g. a bootstrap draw of calm days
-        return average_precision_score(pos, score) if pos.any() else np.nan
-
     def core(idx):
-        return {"log_loss": log_loss(y[idx], cls[idx], labels=[0, 1, 2]),
-                "ap_cancel": ap(y[idx] == 2, p[idx, 0]),
-                "ap_delay": ap(y[idx] == 1, p[idx, 1])}
+        return probability_metrics(p[idx], y[idx])
 
     out = {k: round(float(v), 4) for k, v in core(np.arange(len(y))).items()}
     top = np.argsort(-p[:, 0])[:max(1, int(0.05 * len(y)))]
@@ -420,7 +413,7 @@ def evaluate(p, y, dates, c_hat_by_day, rng, alerts=ALERTS):
                                       "predicted": round(float(p[bins == k, col].mean()), 4),
                                       "actual": round(float((y[bins == k] == (2 if col == 0 else 1)).mean()), 4)}
                                      for k in range(10) if (bins == k).any()]
-    day = pd.DataFrame({"date": dates, "expected": p[:, 0], "actual": y == 2}).groupby("date").sum()
+    day = cancellation_by_day(dates, p[:, 0], y == 2)
     day["head_c"] = pd.Series(c_hat_by_day, dtype=float).reindex(day.index).pipe(np.expm1)  # NaN without head C
     out["day_cancel"] = {"mae_expected": round(float((day["expected"] - day["actual"]).abs().mean()), 3),
                          "r_expected": round(float(day[["expected", "actual"]].corr().iloc[0, 1]), 4),

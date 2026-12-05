@@ -11,6 +11,7 @@
 | 분석 코드·실행 순서 | [Code/EDA/README.md](Code/EDA/README.md) |
 | Combined 코드 역할·중복 점검 | [Code/EDA/Combined/README.md](Code/EDA/Combined/README.md) |
 | 모델링 담당·진행 상태 | [Code/model/README.md](Code/model/README.md) |
+| 최종 XGBoost 모델·실행 | [Code/model/XGBoost/README.md](Code/model/XGBoost/README.md), [선택된 가중치·평가](Data/model/best/XGBoost/README.md) |
 | 05:30 Transformer 모델·입력 | [Code/model/transformer/README.md](Code/model/transformer/README.md), [Data/model/README.md](Data/model/README.md) |
 
 ## 폴더 구조와 정리 기준
@@ -23,17 +24,21 @@ Code/
     Combined/        # 최종 132열 생성·검사·파생 EDA 코드·의존성
   model/             # 모델 학습·평가
     transformer/     # 05:30 Transformer 하루 인코더 코드·설계서
+    XGBoost/         # 출발 T-60 최종 모델 학습·추론·입력 생성 코드
 Data/
   flight/            # 항공운항 원본·피처·검증·EDA 결과
   weather/           # 기상·공항 운영 원본·피처·검증·EDA 결과
   Combined/          # 최종 결합 CSV·변수사전·EDA 결과
   model/             # 05:30 Transformer 입력 벡터
+    best/XGBoost/    # 검증에서 선택한 한 세트의 가중치·설정·평가 (Git 포함)
+    results/XGBoost/ # 전체 실험·예측 결과 (로컬 보존, Git 제외)
 ```
 
 - **데이터·그래프·집계 결과는 `Data/`, 실행 코드·의존성은 `Code/`에 둡니다.**
 - 데이터 출처·범위·변수·해석은 해당 `Data/.../README.md`, 실행 방법은 해당 `Code/.../README.md`에 정리합니다.
 - 흩어져 있던 노션·공유·수정 기록은 각 설명 폴더의 `README.md`에 접힌 상세 기록으로 통합했습니다. 이전 경로가 적힌 기록은 이력 보존용입니다.
 - 원본·전처리 CSV는 로컬에 보관하며 Git 추적에서 제외합니다. 새로 복제한 환경의 데이터 준비는 [데이터 안내](Data/README.md)를 확인하세요.
+- XGBoost는 `Data/model/best/XGBoost/`에 명시한 최종 모델 파일만 Git에 포함합니다. 이전 비교·튜닝 스크립트는 `.local/experiments/XGBoost/`에 로컬 보존합니다.
 
 ## 프로젝트 목표와 계획
 
