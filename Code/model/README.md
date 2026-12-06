@@ -10,5 +10,5 @@
 
 | 모델 | 위치 | 상태 |
 | --- | --- | --- |
-| 05:30 Transformer 하루 인코더 (정민엽) | [transformer/README.md](transformer/README.md) | 구현·테스트 완료, 학습 전 (2026-12-02) |
+| 단일 시점 예측 및 출발 T-60 Transformer (정민엽) | [transformer/README.md](transformer/README.md) | 학습·평가 및 T-60 추론 코드 |
 | 출발 T-60 XGBoost 결항·지연·지연시간 모델 (안태영) | [XGBoost/README.md](XGBoost/README.md) | 최근 운항·항공사 도착·출발 적체 모델 선택, [최종 가중치·평가](../../Data/model/best/XGBoost/README.md) 포함 |

@@ -1,11 +1,9 @@
-# 05:30 Transformer 하루 인코더
+# 제주공항 Transformer
 
-운항일 당일 **05:30 KST**에 알 수 있는 정보로 제주공항 항공편마다 결항, 지연, 정상 확률을 내는 딥러닝 모델입니다. 하루의 모든 항공편을 계획 시각순으로 늘어놓아 하나의 시퀀스로 처리합니다. 같은 날 다른 항공편의 시각, 항공사, 예보, 이력을 함께 봅니다.
+- **단일 시점 예측**은 05:30 KST에 당일 출도착편의 결항·지연 확률과 지연시간, 하루 결항편 수를 예측한다. `day_transformer.py`에서 학습하고 평가한다.
+- **시간별 예측**은 예정 출발 60분 전에 확인된 최근 운항 실적을 반영해 출발편의 결항·지연 확률과 지연시간을 예측한다. `departure_t60_transformer.py`에서 학습과 추론을 실행한다. 공동 학습의 평가 기간은 [T-60 XGBoost](../XGBoost/README.md)와 같다.
 
-- **설계:** [제주공항 0530 딥러닝 아키텍처 상세 설계도](<제주공항 0530 딥러닝 아키텍처 상세 설계도 (인코더·FFN 보강판, 논문 문체).html>). 브라우저로 여세요. 다른 보고서로 가는 링크는 이 저장소에 없는 파일을 가리킵니다.
-- **코드:** `day_transformer.py` (모델, 학습, 평가), `test_day_transformer.py` (합성 데이터 테스트)
-- **상태 (2026-12-02):** 구현과 테스트를 마쳤습니다. 실제 데이터로는 아직 학습하지 않았습니다.
-- XGBoost 비교 모델은 다른 팀원이 따로 만듭니다.
+두 모델은 당일 시간표를 하나의 시퀀스로 처리하는 [공통 인코더](<제주공항 0530 딥러닝 아키텍처 상세 설계도 (인코더·FFN 보강판, 논문 문체).html>)를 사용한다.
 
 ## 입력 파일
 
@@ -14,35 +12,29 @@
 | [Data/flight/dataset.csv](../../../Data/flight/dataset.csv) | 항공편 679,007편의 시간표와 라벨(`status`, `mask`). 2023-01-01~2026-11-20 |
 | [Data/model/dl_inputs.csv.gz](../../../Data/model/README.md) | 같은 항공편의 입력 벡터. 운항 49열, 기상 예보 26열, 기상특보 7열 |
 
-두 파일은 `id`로 연결합니다. 저장소를 받으면 바로 실행할 수 있습니다.
+두 파일은 `id`로 연결한다. 두 스크립트 모두 `--flights`와 `--inputs`로 다른 파일을 지정할 수 있다. 공유 입력과 로컬 시간순 평가 입력은 계획 시각 4행과 파생 피처 6행이 다르다. 보고서 결과를 재현하려면 보정된 실험 입력을 사용한다.
 
 ## 설치와 테스트
 
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install -r Code/model/transformer/requirements.txt
-.venv/bin/python Code/model/transformer/test_day_transformer.py
+.venv/bin/python -I Code/model/transformer/test_day_transformer.py
+.venv/bin/python -I Code/model/transformer/test_departure_t60_transformer.py
 ```
 
-테스트 18개는 합성 데이터만 쓰며 몇 초 안에 끝납니다. 확인하는 항목은 다음과 같습니다.
+두 테스트는 합성 데이터로 모델 출력, 손실, 예측 시점별 입력 제한과 체크포인트를 확인한다.
 
-- 파라미터 수가 설계와 같은지
-- 패딩해도 결과가 바뀌지 않는지
-- 단방향 변형이 늦은 항공편 정보를 보지 않는지
-- loss가 라벨 없는 항공편을 빼는지
-- 배치에 결항일이 2~3일씩 들어가는지
-- 보정과 경보 임계값 계산이 맞는지
-- 최종 모델 저장 파일을 다시 읽을 수 있는지
-
-## 실행 순서
+## 단일 시점 예측
 
 모두 저장소 최상위에서 실행하며, 학습이 포함되어 시간이 걸립니다. Apple Silicon이면 MPS를 씁니다.
 
-| 순서 | 명령 | 하는 일 |
+| 분할 | 명령 | 용도 |
 | --- | --- | --- |
-| 1 | `python Code/model/transformer/day_transformer.py --split rolling` | 성능 평가. 2025년과 2026년을 각각 시험 기간으로 둡니다. |
-| 2 | `python Code/model/transformer/day_transformer.py --split main` | 최종 모델에 쓸 설정(최적 epoch, 보정값, 경보 임계값)을 만듭니다. |
-| 3 | `python Code/model/transformer/day_transformer.py --split final` | 전체 기간으로 다시 학습해 실제 예측용 모델을 저장합니다. 같은 옵션의 2번 결과가 있어야 합니다. |
+| 연도별 | `python Code/model/transformer/day_transformer.py --split rolling` | 성능 평가. 2025년과 2026년을 각각 시험 기간으로 둡니다. |
+| 시간순 | `python Code/model/transformer/day_transformer.py --split ratio --seed 42` | 시간순 평가. 날짜 단위로 학습, 검증, 테스트를 70:15:15에 가깝게 나눈다. |
+| 최종 학습 준비 | `python Code/model/transformer/day_transformer.py --split main` | 최종 모델에 쓸 설정(최적 epoch, 보정값, 경보 임계값)을 만듭니다. |
+| 전체 자료 학습 | `python Code/model/transformer/day_transformer.py --split final` | 전체 기간으로 다시 학습해 실제 예측용 모델을 저장합니다. 같은 옵션으로 실행한 `main` 결과가 필요합니다. |
 
 | 분할 | 학습 | 검증 | 시험 |
 | --- | --- | --- | --- |
@@ -51,7 +43,7 @@ python3 -m venv .venv
 | main | 2023~2025년 | 2026-01~10 | 2026-11 |
 | final | 2023-01-01~2026-11-20 전체 | (main 결과 사용) | 없음 |
 
-학습, 검증, 시험을 1년 단위로 둔 것은 검증 기간이 한 계절에 몰리면 보정과 경보 임계값이 그 계절에 맞춰지기 때문입니다. 2024년은 앞선 1년을 학습과 검증으로 나눌 수 없어 rolling에서 뺐습니다. 성능은 rolling의 시험 결과로 판단하고, main의 시험(2026년 11월, 20일)은 짧아서 참고만 합니다.
+학습, 검증, 시험을 1년 단위로 둔 것은 검증 기간이 한 계절에 몰리면 보정과 경보 임계값이 그 계절에 맞춰지기 때문입니다. 2024년은 앞선 1년을 학습과 검증으로 나눌 수 없어 rolling에서 뺐습니다. `rolling`은 연도별 비교에, `ratio`는 시간순 분할을 사용하는 비교에 쓴다.
 
 ## 입력 묶음과 비교 실험
 
@@ -65,11 +57,11 @@ python3 -m venv .venv
 
 ## 결과 파일
 
-`Data/model/results/`에 저장합니다. 이름은 `day_transformer[_proposed][_warnings]_<분할>[_ablation]`입니다. JSON은 `.gitignore`에 따라 Git에 올라가지 않습니다.
+단일 시점 모델은 `Data/model/results/Transformer/day_transformer/` 아래에 분할 방식, 입력 구성, seed를 표시하여 결과를 저장한다.
 
 | 파일 | 내용 |
 | --- | --- |
-| `*_rolling.json`, `*_main.json` | fold별 시험 지표와 base-rate 모델(항공사 × 시 × 월) 지표 |
+| `*_rolling*.json`, `*_ratio*.json`, `*_main*.json` | fold별 시험 지표와 base-rate 모델(항공사 × 시 × 월) 지표 |
 | `*_predictions.csv.gz` | 항공편별 결항, 지연, 정상 확률과 경보 단계(`없음`, `주의`, `유력`) |
 | `*_final.pt`, `*_final.json` | 최종 모델 가중치, 딕셔너리, 표준화 값, 보정값, 경보 임계값 |
 
@@ -91,3 +83,17 @@ valid 지표는 epoch 선택과 보정에 쓴 기간이라 실제보다 좋게 �
 - 학습 중 항공사와 상대 공항도 확률 0.05로 `<UNK>`로 바꿉니다. 항공사를 바꾸면 편명도 함께 바꿉니다.
 - 경보 임계값은 검증 기간에서 정합니다. 유력은 precision 0.5 이상인 가장 낮은 값이고, 주의는 recall 0.8 이상인 가장 높은 값입니다.
 - 보정 후 평균 결항률이 실제와 20% 넘게 다르면 Platt scaling으로 바꿉니다.
+
+## 시간별 예측
+
+다음은 공동 학습과 저장한 체크포인트의 테스트 기간 추론 명령이다. 실행마다 새 출력 폴더를 지정한다.
+
+```sh
+.venv/bin/python -I Code/model/transformer/departure_t60_transformer.py train \
+  --seed 42 --epochs 50 --output Data/model/results/Transformer/t60_joint
+.venv/bin/python -I Code/model/transformer/departure_t60_transformer.py predict \
+  --checkpoint Data/model/results/Transformer/t60_joint/model.pt \
+  --output Data/model/results/Transformer/t60_test
+```
+
+`--one-vs-rest`를 학습에 지정하면 결항, 지연, 정상 분류기를 각각 학습한다. `predict`에 `--date YYYY-MM-DD`를 지정하면 하루치 기록으로 추론한다. 운항 실적 반영 시점의 영향을 비교하려면 `--event-lag-minutes 10`을 지정한다.

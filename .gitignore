@@ -31,8 +31,9 @@ venv/
 .env
 .env.*
 
-# Generated XGBoost checkpoints, predictions and evaluation reports
+# Generated model checkpoints, predictions and evaluation reports
 /Data/model/results/XGBoost/
+/Data/model/results/Transformer/
 
 # Local experiment scripts and notes retained during model cleanup
 /.local/experiments/
