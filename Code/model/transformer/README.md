@@ -57,6 +57,8 @@ python3 -m venv .venv
 
 ## 결과 파일
 
+보고서에 사용한 지표, 예측 파일과 T-60 가중치는 [공유 실험 결과](result/README.md)에서 확인할 수 있다.
+
 단일 시점 모델은 `Data/model/results/Transformer/day_transformer/` 아래에 분할 방식, 입력 구성, seed를 표시하여 결과를 저장한다.
 
 | 파일 | 내용 |

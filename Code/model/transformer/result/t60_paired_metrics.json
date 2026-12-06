@@ -1,0 +1,114 @@
+{
+  "0": {
+    "rows": 50305,
+    "days": 209,
+    "minutes_rows": 50042,
+    "cancelled": 141,
+    "metrics": {
+      "XGBoost": {
+        "ap_cancel": 0.31278402207920214,
+        "ap_delay": 0.5621627050232623,
+        "minutes_mae": 8.856471834157308,
+        "daily_delay_rate_mae_pp": 3.926872294360326,
+        "daily_cancel_count_mae": 0.7618938496770766,
+        "log_loss": 0.42678167312450294,
+        "accuracy": 0.8132392406321439
+      },
+      "T-60 Transformer": {
+        "ap_cancel": 0.14023536850189636,
+        "ap_delay": 0.5521543677746303,
+        "minutes_mae": 8.107113660680795,
+        "daily_delay_rate_mae_pp": 3.887304605241494,
+        "daily_cancel_count_mae": 1.38442056778345,
+        "log_loss": 0.43571795694425647,
+        "accuracy": 0.8104562170758374
+      }
+    },
+    "paired_delta_tf_minus_xgb_ci95": {
+      "ap_cancel": [
+        -0.23199458046958282,
+        0.0037958154761818766
+      ],
+      "ap_delay": [
+        -0.015154131267359284,
+        -0.004364388292135097
+      ],
+      "minutes_mae": [
+        -0.8587658759781964,
+        -0.6417735358084523
+      ]
+    }
+  },
+  "10": {
+    "rows": 50305,
+    "days": 209,
+    "minutes_rows": 50042,
+    "cancelled": 141,
+    "metrics": {
+      "XGBoost": {
+        "ap_cancel": 0.3003869482765943,
+        "ap_delay": 0.554307338421282,
+        "minutes_mae": 9.14110917941549,
+        "daily_delay_rate_mae_pp": 3.8741679919182817,
+        "daily_cancel_count_mae": 0.8698562102793158,
+        "log_loss": 0.43142489022779323,
+        "accuracy": 0.8117483351555511
+      },
+      "T-60 Transformer": {
+        "ap_cancel": 0.12330229292733527,
+        "ap_delay": 0.5474620370738087,
+        "minutes_mae": 8.097335400922091,
+        "daily_delay_rate_mae_pp": 3.8863436466844057,
+        "daily_cancel_count_mae": 1.6456149212113118,
+        "log_loss": 0.4385850819721168,
+        "accuracy": 0.8098598548852003
+      }
+    },
+    "paired_delta_tf_minus_xgb_ci95": {
+      "ap_cancel": [
+        -0.24373578291703338,
+        0.003983768357315384
+      ],
+      "ap_delay": [
+        -0.011856861242324723,
+        -0.0011914669676321584
+      ],
+      "minutes_mae": [
+        -1.1471190787550258,
+        -0.9386170774896128
+      ]
+    }
+  },
+  "common_departures_lag0": {
+    "rows": 50075,
+    "days": 208,
+    "cancelled": 141,
+    "minutes_rows": 49812,
+    "dates": [
+      "2026-04-27",
+      "2026-11-20"
+    ],
+    "metrics": {
+      "Base Transformer": {
+        "ap_cancel": 0.010951751863678328,
+        "ap_delay": 0.49467346735613477,
+        "minutes_mae": 8.54441599568377
+      },
+      "+ Ops and warnings": {
+        "ap_cancel": 0.015543786215139625,
+        "ap_delay": 0.48898701532129446,
+        "minutes_mae": 8.512508864570785
+      },
+      "T-60 Transformer": {
+        "ap_cancel": 0.1403278918309345,
+        "ap_delay": 0.5523636084314314,
+        "minutes_mae": 8.12359359648465
+      },
+      "XGBoost": {
+        "ap_cancel": 0.31278529816207146,
+        "ap_delay": 0.5622894983363137,
+        "minutes_mae": 8.872228578778207
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "window": [
+    "2026-04-26",
+    "2026-11-20"
+  ],
+  "event_lag_minutes": 10,
+  "model": "modeling/results/departure_t60_transformer/t60-v1/one_vs_rest_e50_seed42/model.pt",
+  "flights": 50871,
+  "scored": 50305,
+  "scored_days": 209,
+  "accuracy": 0.8101977934598946,
+  "log_loss": 0.44160333275794983,
+  "macro_f1": 0.4544244855709052,
+  "daily_delay_rate_mae": 0.03982561454176903,
+  "ap_cancel": 0.03736829439214634,
+  "alert_cancel": {
+    "threshold": 0.3838905096054077,
+    "share": 0.002146903886293609,
+    "precision": 0.06481481481481481,
+    "recall": 0.04964539007092199
+  },
+  "ap_delay": 0.5482356855803219,
+  "alert_delay": {
+    "threshold": 0.5994935035705566,
+    "share": 0.0609084584037372,
+    "precision": 0.7189947780678851,
+    "recall": 0.19915024407882842
+  },
+  "ap_on_time": 0.9236454941494724,
+  "independent_ap": {
+    "cancelled": 0.033070383863858174,
+    "delayed": 0.5403646938220407,
+    "on_time": 0.9252810859600711
+  }
+}

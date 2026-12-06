@@ -1,0 +1,1508 @@
+{
+  "design": "docs/reports/제주공항 0530 딥러닝 아키텍처 상세 설계도 (인코더·FFN 보강판, 논문 문체).html",
+  "inputs": {
+    "ops": 30,
+    "wx": 33,
+    "warnings": 7
+  },
+  "variant": [
+    "full"
+  ],
+  "epochs_planned": 100,
+  "seed": 1,
+  "loss_weights": {
+    "cancel": 5.0,
+    "delay": 1.0,
+    "day": 0.1
+  },
+  "excluded_days": [
+    "2023-01-24",
+    "2023-04-05",
+    "2023-05-05",
+    "2023-08-09",
+    "2023-08-10",
+    "2023-12-21",
+    "2023-12-26",
+    "2024-01-23",
+    "2024-03-31",
+    "2024-04-01",
+    "2024-08-31",
+    "2024-09-01",
+    "2024-09-02",
+    "2024-09-03",
+    "2024-09-04",
+    "2024-09-05",
+    "2024-12-04",
+    "2025-01-09",
+    "2025-01-11",
+    "2025-02-07",
+    "2025-02-15",
+    "2025-02-16",
+    "2025-03-09",
+    "2025-03-10"
+  ],
+  "folds": {
+    "2025": {
+      "split": {
+        "train": [
+          "2023-01-01",
+          "2024-01-01"
+        ],
+        "valid": [
+          "2024-01-01",
+          "2025-01-01"
+        ],
+        "test": [
+          "2025-01-01",
+          "2025-12-31"
+        ]
+      },
+      "days": {
+        "train": 365,
+        "valid": 366,
+        "test": 365
+      },
+      "parameters": 218629,
+      "epochs_run": 23,
+      "best_epoch": 13,
+      "valid_score": [
+        0.21483,
+        0.25094,
+        0.25967,
+        0.2687,
+        0.26099,
+        0.27313,
+        0.26344,
+        0.27769,
+        0.27587,
+        0.27632,
+        0.27565,
+        0.27244,
+        0.27903,
+        0.27459,
+        0.27821,
+        0.27391,
+        0.27108,
+        0.27442,
+        0.27439,
+        0.27306,
+        0.27761,
+        0.27672,
+        0.2758
+      ],
+      "calibration": {
+        "method": "platt (cancel)",
+        "cancel_scale_bias": [
+          1.954780101776123,
+          -2.1274406909942627
+        ],
+        "delay_scale_bias": [
+          0.9369323253631592,
+          0.0
+        ],
+        "valid_mean_cancel_temperature": 0.0235,
+        "valid_actual_cancel": 0.0077
+      },
+      "alerts": {
+        "thresholds": {
+          "주의": 0.007116642314940691,
+          "유력": 0.3
+        },
+        "initial": {
+          "주의": 0.1,
+          "유력": 0.3
+        },
+        "targets": {
+          "주의": [
+            "recall",
+            0.8
+          ],
+          "유력": [
+            "precision",
+            0.5
+          ]
+        }
+      },
+      "valid": {
+        "log_loss": 0.4786,
+        "ap_cancel": 0.0623,
+        "ap_delay": 0.4972,
+        "recall_cancel_top5pct": 0.524,
+        "cancel_alerts": {
+          "주의": {
+            "threshold": 0.00712,
+            "flagged": 24444,
+            "precision": 0.0314,
+            "recall": 0.8
+          },
+          "유력": {
+            "threshold": 0.3,
+            "flagged": 240,
+            "precision": 0.0958,
+            "recall": 0.024
+          }
+        },
+        "calibration": {
+          "cancel": [
+            {
+              "bin": "0.0-0.1",
+              "n": 164820,
+              "predicted": 0.0045,
+              "actual": 0.0045
+            },
+            {
+              "bin": "0.1-0.2",
+              "n": 1525,
+              "predicted": 0.1379,
+              "actual": 0.097
+            },
+            {
+              "bin": "0.2-0.3",
+              "n": 444,
+              "predicted": 0.2408,
+              "actual": 0.0923
+            },
+            {
+              "bin": "0.3-0.4",
+              "n": 180,
+              "predicted": 0.341,
+              "actual": 0.0833
+            },
+            {
+              "bin": "0.4-0.5",
+              "n": 57,
+              "predicted": 0.4332,
+              "actual": 0.1228
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 3,
+              "predicted": 0.536,
+              "actual": 0.3333
+            }
+          ],
+          "delay": [
+            {
+              "bin": "0.0-0.1",
+              "n": 49625,
+              "predicted": 0.0644,
+              "actual": 0.0641
+            },
+            {
+              "bin": "0.1-0.2",
+              "n": 39564,
+              "predicted": 0.1437,
+              "actual": 0.1292
+            },
+            {
+              "bin": "0.2-0.3",
+              "n": 21731,
+              "predicted": 0.2466,
+              "actual": 0.2161
+            },
+            {
+              "bin": "0.3-0.4",
+              "n": 16059,
+              "predicted": 0.3481,
+              "actual": 0.2922
+            },
+            {
+              "bin": "0.4-0.5",
+              "n": 13723,
+              "predicted": 0.4487,
+              "actual": 0.3799
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 10989,
+              "predicted": 0.5482,
+              "actual": 0.4706
+            },
+            {
+              "bin": "0.6-0.7",
+              "n": 7758,
+              "predicted": 0.6464,
+              "actual": 0.5458
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 4955,
+              "predicted": 0.7465,
+              "actual": 0.6357
+            },
+            {
+              "bin": "0.8-0.9",
+              "n": 2488,
+              "predicted": 0.8383,
+              "actual": 0.707
+            },
+            {
+              "bin": "0.9-1.0",
+              "n": 137,
+              "predicted": 0.9131,
+              "actual": 0.854
+            }
+          ]
+        },
+        "day_cancel": {
+          "mae_expected": 3.481,
+          "r_expected": 0.3656,
+          "r_head_c": 0.4671,
+          "largest": [
+            {
+              "date": "2024-02-19",
+              "actual": 174,
+              "expected": 13.8,
+              "head_c": 20.8
+            },
+            {
+              "date": "2024-11-27",
+              "actual": 88,
+              "expected": 34.1,
+              "head_c": 112.8
+            },
+            {
+              "date": "2024-05-05",
+              "actual": 70,
+              "expected": 2.9,
+              "head_c": 0.9
+            },
+            {
+              "date": "2024-07-02",
+              "actual": 57,
+              "expected": 44.2,
+              "head_c": 63.0
+            },
+            {
+              "date": "2024-01-22",
+              "actual": 36,
+              "expected": 53.7,
+              "head_c": 175.7
+            }
+          ]
+        },
+        "ci95": {
+          "log_loss": [
+            0.4619,
+            0.4972
+          ],
+          "ap_cancel": [
+            0.0355,
+            0.1013
+          ],
+          "ap_delay": [
+            0.4718,
+            0.5253
+          ]
+        },
+        "flights": 167029,
+        "days": 356,
+        "cancel_alerts_initial": {
+          "주의": {
+            "threshold": 0.1,
+            "flagged": 2209,
+            "precision": 0.096,
+            "recall": 0.2208
+          },
+          "유력": {
+            "threshold": 0.3,
+            "flagged": 240,
+            "precision": 0.0958,
+            "recall": 0.024
+          }
+        },
+        "base_rate": {
+          "log_loss": 0.5628,
+          "ap_cancel": 0.0072,
+          "ap_delay": 0.3123,
+          "recall_cancel_top5pct": 0.0938,
+          "cancel_alerts": {
+            "주의": {
+              "threshold": 0.1,
+              "flagged": 126,
+              "precision": 0.0238,
+              "recall": 0.0031
+            },
+            "유력": {
+              "threshold": 0.3,
+              "flagged": 0,
+              "precision": null,
+              "recall": 0.0
+            }
+          },
+          "calibration": {
+            "cancel": [
+              {
+                "bin": "0.0-0.1",
+                "n": 166903,
+                "predicted": 0.0111,
+                "actual": 0.0057
+              },
+              {
+                "bin": "0.1-0.2",
+                "n": 126,
+                "predicted": 0.109,
+                "actual": 0.0238
+              }
+            ],
+            "delay": [
+              {
+                "bin": "0.0-0.1",
+                "n": 20557,
+                "predicted": 0.0738,
+                "actual": 0.1093
+              },
+              {
+                "bin": "0.1-0.2",
+                "n": 45654,
+                "predicted": 0.1492,
+                "actual": 0.168
+              },
+              {
+                "bin": "0.2-0.3",
+                "n": 50840,
+                "predicted": 0.2492,
+                "actual": 0.2243
+              },
+              {
+                "bin": "0.3-0.4",
+                "n": 27306,
+                "predicted": 0.3486,
+                "actual": 0.2987
+              },
+              {
+                "bin": "0.4-0.5",
+                "n": 17032,
+                "predicted": 0.4399,
+                "actual": 0.328
+              },
+              {
+                "bin": "0.5-0.6",
+                "n": 4399,
+                "predicted": 0.5352,
+                "actual": 0.3917
+              },
+              {
+                "bin": "0.6-0.7",
+                "n": 1241,
+                "predicted": 0.6384,
+                "actual": 0.4319
+              }
+            ]
+          },
+          "day_cancel": {
+            "mae_expected": 6.388,
+            "r_expected": -0.0511,
+            "r_head_c": null,
+            "largest": [
+              {
+                "date": "2024-02-19",
+                "actual": 174,
+                "expected": 1.5,
+                "head_c": null
+              },
+              {
+                "date": "2024-11-27",
+                "actual": 88,
+                "expected": 1.9,
+                "head_c": null
+              },
+              {
+                "date": "2024-05-05",
+                "actual": 70,
+                "expected": 8.8,
+                "head_c": null
+              },
+              {
+                "date": "2024-07-02",
+                "actual": 57,
+                "expected": 5.1,
+                "head_c": null
+              },
+              {
+                "date": "2024-01-22",
+                "actual": 36,
+                "expected": 8.0,
+                "head_c": null
+              }
+            ]
+          },
+          "ci95": {
+            "log_loss": [
+              0.5394,
+              0.5876
+            ],
+            "ap_cancel": [
+              0.0049,
+              0.0113
+            ],
+            "ap_delay": [
+              0.2965,
+              0.3277
+            ]
+          },
+          "flights": 167029,
+          "days": 356
+        },
+        "note": "in-sample: this period picks the epoch, the calibration and the alert thresholds"
+      },
+      "test": {
+        "log_loss": 0.4808,
+        "ap_cancel": 0.0348,
+        "ap_delay": 0.4214,
+        "recall_cancel_top5pct": 0.4311,
+        "cancel_alerts": {
+          "주의": {
+            "threshold": 0.00712,
+            "flagged": 27545,
+            "precision": 0.0225,
+            "recall": 0.7291
+          },
+          "유력": {
+            "threshold": 0.3,
+            "flagged": 564,
+            "precision": 0.023,
+            "recall": 0.0153
+          }
+        },
+        "calibration": {
+          "cancel": [
+            {
+              "bin": "0.0-0.1",
+              "n": 165443,
+              "predicted": 0.0048,
+              "actual": 0.004
+            },
+            {
+              "bin": "0.1-0.2",
+              "n": 1997,
+              "predicted": 0.1374,
+              "actual": 0.0636
+            },
+            {
+              "bin": "0.2-0.3",
+              "n": 662,
+              "predicted": 0.2452,
+              "actual": 0.0604
+            },
+            {
+              "bin": "0.3-0.4",
+              "n": 362,
+              "predicted": 0.3429,
+              "actual": 0.0304
+            },
+            {
+              "bin": "0.4-0.5",
+              "n": 139,
+              "predicted": 0.4427,
+              "actual": 0.0144
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 51,
+              "predicted": 0.5425,
+              "actual": 0.0
+            },
+            {
+              "bin": "0.6-0.7",
+              "n": 12,
+              "predicted": 0.6339,
+              "actual": 0.0
+            }
+          ],
+          "delay": [
+            {
+              "bin": "0.0-0.1",
+              "n": 46820,
+              "predicted": 0.0662,
+              "actual": 0.0645
+            },
+            {
+              "bin": "0.1-0.2",
+              "n": 44681,
+              "predicted": 0.1441,
+              "actual": 0.1305
+            },
+            {
+              "bin": "0.2-0.3",
+              "n": 24364,
+              "predicted": 0.2462,
+              "actual": 0.1902
+            },
+            {
+              "bin": "0.3-0.4",
+              "n": 16661,
+              "predicted": 0.3472,
+              "actual": 0.2616
+            },
+            {
+              "bin": "0.4-0.5",
+              "n": 12933,
+              "predicted": 0.4482,
+              "actual": 0.3458
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 10329,
+              "predicted": 0.5471,
+              "actual": 0.4253
+            },
+            {
+              "bin": "0.6-0.7",
+              "n": 6912,
+              "predicted": 0.6459,
+              "actual": 0.4876
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 4113,
+              "predicted": 0.745,
+              "actual": 0.5594
+            },
+            {
+              "bin": "0.8-0.9",
+              "n": 1810,
+              "predicted": 0.8378,
+              "actual": 0.6403
+            },
+            {
+              "bin": "0.9-1.0",
+              "n": 43,
+              "predicted": 0.9083,
+              "actual": 0.7907
+            }
+          ]
+        },
+        "day_cancel": {
+          "mae_expected": 4.154,
+          "r_expected": 0.2838,
+          "r_head_c": 0.2813,
+          "largest": [
+            {
+              "date": "2025-04-12",
+              "actual": 113,
+              "expected": 10.5,
+              "head_c": 5.0
+            },
+            {
+              "date": "2025-05-09",
+              "actual": 65,
+              "expected": 10.1,
+              "head_c": 17.5
+            },
+            {
+              "date": "2025-07-17",
+              "actual": 55,
+              "expected": 3.1,
+              "head_c": 4.4
+            },
+            {
+              "date": "2025-07-18",
+              "actual": 36,
+              "expected": 30.3,
+              "head_c": 42.0
+            },
+            {
+              "date": "2025-05-03",
+              "actual": 25,
+              "expected": 7.3,
+              "head_c": 6.5
+            }
+          ]
+        },
+        "ci95": {
+          "log_loss": [
+            0.459,
+            0.5019
+          ],
+          "ap_cancel": [
+            0.0233,
+            0.0511
+          ],
+          "ap_delay": [
+            0.395,
+            0.4469
+          ]
+        },
+        "flights": 168666,
+        "days": 358,
+        "cancel_alerts_initial": {
+          "주의": {
+            "threshold": 0.1,
+            "flagged": 3223,
+            "precision": 0.0558,
+            "recall": 0.212
+          },
+          "유력": {
+            "threshold": 0.3,
+            "flagged": 564,
+            "precision": 0.023,
+            "recall": 0.0153
+          }
+        },
+        "base_rate": {
+          "log_loss": 0.547,
+          "ap_cancel": 0.0082,
+          "ap_delay": 0.2529,
+          "recall_cancel_top5pct": 0.139,
+          "cancel_alerts": {
+            "주의": {
+              "threshold": 0.1,
+              "flagged": 124,
+              "precision": 0.0242,
+              "recall": 0.0035
+            },
+            "유력": {
+              "threshold": 0.3,
+              "flagged": 0,
+              "precision": null,
+              "recall": 0.0
+            }
+          },
+          "calibration": {
+            "cancel": [
+              {
+                "bin": "0.0-0.1",
+                "n": 168542,
+                "predicted": 0.0114,
+                "actual": 0.005
+              },
+              {
+                "bin": "0.1-0.2",
+                "n": 124,
+                "predicted": 0.109,
+                "actual": 0.0242
+              }
+            ],
+            "delay": [
+              {
+                "bin": "0.0-0.1",
+                "n": 19955,
+                "predicted": 0.0731,
+                "actual": 0.1145
+              },
+              {
+                "bin": "0.1-0.2",
+                "n": 45023,
+                "predicted": 0.149,
+                "actual": 0.1686
+              },
+              {
+                "bin": "0.2-0.3",
+                "n": 52027,
+                "predicted": 0.2485,
+                "actual": 0.1934
+              },
+              {
+                "bin": "0.3-0.4",
+                "n": 28119,
+                "predicted": 0.3479,
+                "actual": 0.2441
+              },
+              {
+                "bin": "0.4-0.5",
+                "n": 17314,
+                "predicted": 0.4402,
+                "actual": 0.2845
+              },
+              {
+                "bin": "0.5-0.6",
+                "n": 4700,
+                "predicted": 0.5352,
+                "actual": 0.313
+              },
+              {
+                "bin": "0.6-0.7",
+                "n": 1528,
+                "predicted": 0.6388,
+                "actual": 0.2448
+              }
+            ]
+          },
+          "day_cancel": {
+            "mae_expected": 5.834,
+            "r_expected": 0.089,
+            "r_head_c": null,
+            "largest": [
+              {
+                "date": "2025-04-12",
+                "actual": 113,
+                "expected": 9.3,
+                "head_c": null
+              },
+              {
+                "date": "2025-05-09",
+                "actual": 65,
+                "expected": 9.1,
+                "head_c": null
+              },
+              {
+                "date": "2025-07-17",
+                "actual": 55,
+                "expected": 4.8,
+                "head_c": null
+              },
+              {
+                "date": "2025-07-18",
+                "actual": 36,
+                "expected": 5.5,
+                "head_c": null
+              },
+              {
+                "date": "2025-05-03",
+                "actual": 25,
+                "expected": 9.2,
+                "head_c": null
+              }
+            ]
+          },
+          "ci95": {
+            "log_loss": [
+              0.5298,
+              0.5652
+            ],
+            "ap_cancel": [
+              0.0057,
+              0.0122
+            ],
+            "ap_delay": [
+              0.2386,
+              0.268
+            ]
+          },
+          "flights": 168666,
+          "days": 358
+        }
+      }
+    },
+    "2026": {
+      "split": {
+        "train": [
+          "2023-01-01",
+          "2025-01-01"
+        ],
+        "valid": [
+          "2025-01-01",
+          "2026-01-01"
+        ],
+        "test": [
+          "2026-01-01",
+          "2026-12-31"
+        ]
+      },
+      "days": {
+        "train": 731,
+        "valid": 365,
+        "test": 324
+      },
+      "parameters": 221293,
+      "epochs_run": 19,
+      "best_epoch": 9,
+      "valid_score": [
+        0.20982,
+        0.21855,
+        0.2293,
+        0.23176,
+        0.23483,
+        0.23562,
+        0.2381,
+        0.23501,
+        0.23852,
+        0.23278,
+        0.23732,
+        0.23772,
+        0.22838,
+        0.2286,
+        0.2303,
+        0.23573,
+        0.23308,
+        0.22363,
+        0.2332
+      ],
+      "calibration": {
+        "method": "platt (cancel)",
+        "cancel_scale_bias": [
+          1.71196711063385,
+          -2.6980698108673096
+        ],
+        "delay_scale_bias": [
+          1.0436904430389404,
+          0.0
+        ],
+        "valid_mean_cancel_temperature": 0.02816,
+        "valid_actual_cancel": 0.00652
+      },
+      "alerts": {
+        "thresholds": {
+          "주의": 0.005671268794685602,
+          "유력": 0.3
+        },
+        "initial": {
+          "주의": 0.1,
+          "유력": 0.3
+        },
+        "targets": {
+          "주의": [
+            "recall",
+            0.8
+          ],
+          "유력": [
+            "precision",
+            0.5
+          ]
+        }
+      },
+      "valid": {
+        "log_loss": 0.4646,
+        "ap_cancel": 0.0398,
+        "ap_delay": 0.4369,
+        "recall_cancel_top5pct": 0.4252,
+        "cancel_alerts": {
+          "주의": {
+            "threshold": 0.00567,
+            "flagged": 32117,
+            "precision": 0.0212,
+            "recall": 0.8009
+          },
+          "유력": {
+            "threshold": 0.3,
+            "flagged": 165,
+            "precision": 0.0909,
+            "recall": 0.0177
+          }
+        },
+        "calibration": {
+          "cancel": [
+            {
+              "bin": "0.0-0.1",
+              "n": 167224,
+              "predicted": 0.0047,
+              "actual": 0.0046
+            },
+            {
+              "bin": "0.1-0.2",
+              "n": 878,
+              "predicted": 0.1413,
+              "actual": 0.0342
+            },
+            {
+              "bin": "0.2-0.3",
+              "n": 399,
+              "predicted": 0.2463,
+              "actual": 0.0702
+            },
+            {
+              "bin": "0.3-0.4",
+              "n": 151,
+              "predicted": 0.3321,
+              "actual": 0.0993
+            },
+            {
+              "bin": "0.4-0.5",
+              "n": 14,
+              "predicted": 0.4266,
+              "actual": 0.0
+            }
+          ],
+          "delay": [
+            {
+              "bin": "0.0-0.1",
+              "n": 54844,
+              "predicted": 0.0618,
+              "actual": 0.0694
+            },
+            {
+              "bin": "0.1-0.2",
+              "n": 42163,
+              "predicted": 0.144,
+              "actual": 0.1341
+            },
+            {
+              "bin": "0.2-0.3",
+              "n": 23615,
+              "predicted": 0.2466,
+              "actual": 0.2105
+            },
+            {
+              "bin": "0.3-0.4",
+              "n": 16718,
+              "predicted": 0.3474,
+              "actual": 0.2805
+            },
+            {
+              "bin": "0.4-0.5",
+              "n": 12261,
+              "predicted": 0.4479,
+              "actual": 0.3671
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 9305,
+              "predicted": 0.5468,
+              "actual": 0.4572
+            },
+            {
+              "bin": "0.6-0.7",
+              "n": 6029,
+              "predicted": 0.6452,
+              "actual": 0.544
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 3164,
+              "predicted": 0.743,
+              "actual": 0.6397
+            },
+            {
+              "bin": "0.8-0.9",
+              "n": 566,
+              "predicted": 0.8265,
+              "actual": 0.6943
+            },
+            {
+              "bin": "0.9-1.0",
+              "n": 1,
+              "predicted": 0.9028,
+              "actual": 1.0
+            }
+          ]
+        },
+        "day_cancel": {
+          "mae_expected": 3.328,
+          "r_expected": 0.2945,
+          "r_head_c": 0.2305,
+          "largest": [
+            {
+              "date": "2025-04-12",
+              "actual": 113,
+              "expected": 7.8,
+              "head_c": 2.4
+            },
+            {
+              "date": "2025-05-09",
+              "actual": 65,
+              "expected": 9.2,
+              "head_c": 5.4
+            },
+            {
+              "date": "2025-07-17",
+              "actual": 55,
+              "expected": 1.9,
+              "head_c": 1.6
+            },
+            {
+              "date": "2025-07-18",
+              "actual": 36,
+              "expected": 4.5,
+              "head_c": 3.9
+            },
+            {
+              "date": "2025-05-03",
+              "actual": 25,
+              "expected": 7.1,
+              "head_c": 2.4
+            }
+          ]
+        },
+        "ci95": {
+          "log_loss": [
+            0.446,
+            0.4835
+          ],
+          "ap_cancel": [
+            0.0271,
+            0.0576
+          ],
+          "ap_delay": [
+            0.411,
+            0.4597
+          ]
+        },
+        "flights": 168666,
+        "days": 358,
+        "cancel_alerts_initial": {
+          "주의": {
+            "threshold": 0.1,
+            "flagged": 1442,
+            "precision": 0.0506,
+            "recall": 0.086
+          },
+          "유력": {
+            "threshold": 0.3,
+            "flagged": 165,
+            "precision": 0.0909,
+            "recall": 0.0177
+          }
+        },
+        "base_rate": {
+          "log_loss": 0.5303,
+          "ap_cancel": 0.0109,
+          "ap_delay": 0.2647,
+          "recall_cancel_top5pct": 0.1249,
+          "cancel_alerts": {
+            "주의": {
+              "threshold": 0.1,
+              "flagged": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "유력": {
+              "threshold": 0.3,
+              "flagged": 0,
+              "precision": null,
+              "recall": 0.0
+            }
+          },
+          "calibration": {
+            "cancel": [
+              {
+                "bin": "0.0-0.1",
+                "n": 168666,
+                "predicted": 0.0093,
+                "actual": 0.005
+              }
+            ],
+            "delay": [
+              {
+                "bin": "0.0-0.1",
+                "n": 21509,
+                "predicted": 0.0715,
+                "actual": 0.0894
+              },
+              {
+                "bin": "0.1-0.2",
+                "n": 51845,
+                "predicted": 0.1515,
+                "actual": 0.1603
+              },
+              {
+                "bin": "0.2-0.3",
+                "n": 47634,
+                "predicted": 0.249,
+                "actual": 0.2111
+              },
+              {
+                "bin": "0.3-0.4",
+                "n": 32043,
+                "predicted": 0.3463,
+                "actual": 0.2688
+              },
+              {
+                "bin": "0.4-0.5",
+                "n": 11827,
+                "predicted": 0.4424,
+                "actual": 0.3038
+              },
+              {
+                "bin": "0.5-0.6",
+                "n": 2999,
+                "predicted": 0.5393,
+                "actual": 0.2751
+              },
+              {
+                "bin": "0.6-0.7",
+                "n": 746,
+                "predicted": 0.6223,
+                "actual": 0.2869
+              },
+              {
+                "bin": "0.7-0.8",
+                "n": 63,
+                "predicted": 0.7043,
+                "actual": 0.619
+              }
+            ]
+          },
+          "day_cancel": {
+            "mae_expected": 4.93,
+            "r_expected": 0.1009,
+            "r_head_c": null,
+            "largest": [
+              {
+                "date": "2025-04-12",
+                "actual": 113,
+                "expected": 5.8,
+                "head_c": null
+              },
+              {
+                "date": "2025-05-09",
+                "actual": 65,
+                "expected": 5.7,
+                "head_c": null
+              },
+              {
+                "date": "2025-07-17",
+                "actual": 55,
+                "expected": 4.2,
+                "head_c": null
+              },
+              {
+                "date": "2025-07-18",
+                "actual": 36,
+                "expected": 4.7,
+                "head_c": null
+              },
+              {
+                "date": "2025-05-03",
+                "actual": 25,
+                "expected": 5.7,
+                "head_c": null
+              }
+            ]
+          },
+          "ci95": {
+            "log_loss": [
+              0.5123,
+              0.5483
+            ],
+            "ap_cancel": [
+              0.0075,
+              0.018
+            ],
+            "ap_delay": [
+              0.2503,
+              0.2799
+            ]
+          },
+          "flights": 168666,
+          "days": 358
+        },
+        "note": "in-sample: this period picks the epoch, the calibration and the alert thresholds"
+      },
+      "test": {
+        "log_loss": 0.4453,
+        "ap_cancel": 0.0694,
+        "ap_delay": 0.4349,
+        "recall_cancel_top5pct": 0.5206,
+        "cancel_alerts": {
+          "주의": {
+            "threshold": 0.00567,
+            "flagged": 21856,
+            "precision": 0.0294,
+            "recall": 0.7574
+          },
+          "유력": {
+            "threshold": 0.3,
+            "flagged": 479,
+            "precision": 0.0146,
+            "recall": 0.0082
+          }
+        },
+        "calibration": {
+          "cancel": [
+            {
+              "bin": "0.0-0.1",
+              "n": 153083,
+              "predicted": 0.0035,
+              "actual": 0.0042
+            },
+            {
+              "bin": "0.1-0.2",
+              "n": 857,
+              "predicted": 0.1405,
+              "actual": 0.1424
+            },
+            {
+              "bin": "0.2-0.3",
+              "n": 158,
+              "predicted": 0.2331,
+              "actual": 0.5063
+            },
+            {
+              "bin": "0.3-0.4",
+              "n": 41,
+              "predicted": 0.366,
+              "actual": 0.0244
+            },
+            {
+              "bin": "0.4-0.5",
+              "n": 134,
+              "predicted": 0.4546,
+              "actual": 0.0075
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 154,
+              "predicted": 0.5506,
+              "actual": 0.0195
+            },
+            {
+              "bin": "0.6-0.7",
+              "n": 130,
+              "predicted": 0.641,
+              "actual": 0.0154
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 20,
+              "predicted": 0.7223,
+              "actual": 0.0
+            }
+          ],
+          "delay": [
+            {
+              "bin": "0.0-0.1",
+              "n": 62380,
+              "predicted": 0.0588,
+              "actual": 0.0656
+            },
+            {
+              "bin": "0.1-0.2",
+              "n": 36406,
+              "predicted": 0.1434,
+              "actual": 0.1501
+            },
+            {
+              "bin": "0.2-0.3",
+              "n": 20014,
+              "predicted": 0.2462,
+              "actual": 0.2364
+            },
+            {
+              "bin": "0.3-0.4",
+              "n": 13600,
+              "predicted": 0.3472,
+              "actual": 0.3201
+            },
+            {
+              "bin": "0.4-0.5",
+              "n": 9437,
+              "predicted": 0.4473,
+              "actual": 0.4039
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 6358,
+              "predicted": 0.5463,
+              "actual": 0.5057
+            },
+            {
+              "bin": "0.6-0.7",
+              "n": 3855,
+              "predicted": 0.6455,
+              "actual": 0.5886
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 2001,
+              "predicted": 0.7444,
+              "actual": 0.6267
+            },
+            {
+              "bin": "0.8-0.9",
+              "n": 510,
+              "predicted": 0.8326,
+              "actual": 0.6549
+            },
+            {
+              "bin": "0.9-1.0",
+              "n": 16,
+              "predicted": 0.9158,
+              "actual": 0.375
+            }
+          ]
+        },
+        "day_cancel": {
+          "mae_expected": 4.147,
+          "r_expected": 0.1997,
+          "r_head_c": 0.4714,
+          "largest": [
+            {
+              "date": "2026-04-09",
+              "actual": 234,
+              "expected": 63.7,
+              "head_c": 138.1
+            },
+            {
+              "date": "2026-02-08",
+              "actual": 169,
+              "expected": 6.2,
+              "head_c": 2.2
+            },
+            {
+              "date": "2026-07-12",
+              "actual": 111,
+              "expected": 2.8,
+              "head_c": 1.8
+            },
+            {
+              "date": "2026-01-10",
+              "actual": 24,
+              "expected": 2.4,
+              "head_c": 0.4
+            },
+            {
+              "date": "2026-04-04",
+              "actual": 20,
+              "expected": 7.4,
+              "head_c": 4.9
+            }
+          ]
+        },
+        "ci95": {
+          "log_loss": [
+            0.4224,
+            0.4684
+          ],
+          "ap_cancel": [
+            0.0134,
+            0.3427
+          ],
+          "ap_delay": [
+            0.405,
+            0.4669
+          ]
+        },
+        "flights": 154577,
+        "days": 324,
+        "cancel_alerts_initial": {
+          "주의": {
+            "threshold": 0.1,
+            "flagged": 1494,
+            "precision": 0.1399,
+            "recall": 0.2462
+          },
+          "유력": {
+            "threshold": 0.3,
+            "flagged": 479,
+            "precision": 0.0146,
+            "recall": 0.0082
+          }
+        },
+        "base_rate": {
+          "log_loss": 0.5173,
+          "ap_cancel": 0.0075,
+          "ap_delay": 0.2702,
+          "recall_cancel_top5pct": 0.0754,
+          "cancel_alerts": {
+            "주의": {
+              "threshold": 0.1,
+              "flagged": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "유력": {
+              "threshold": 0.3,
+              "flagged": 0,
+              "precision": null,
+              "recall": 0.0
+            }
+          },
+          "calibration": {
+            "cancel": [
+              {
+                "bin": "0.0-0.1",
+                "n": 154577,
+                "predicted": 0.0085,
+                "actual": 0.0055
+              }
+            ],
+            "delay": [
+              {
+                "bin": "0.0-0.1",
+                "n": 21125,
+                "predicted": 0.0711,
+                "actual": 0.0775
+              },
+              {
+                "bin": "0.1-0.2",
+                "n": 46032,
+                "predicted": 0.1503,
+                "actual": 0.1468
+              },
+              {
+                "bin": "0.2-0.3",
+                "n": 43147,
+                "predicted": 0.2468,
+                "actual": 0.1941
+              },
+              {
+                "bin": "0.3-0.4",
+                "n": 29959,
+                "predicted": 0.347,
+                "actual": 0.2776
+              },
+              {
+                "bin": "0.4-0.5",
+                "n": 10977,
+                "predicted": 0.4412,
+                "actual": 0.3156
+              },
+              {
+                "bin": "0.5-0.6",
+                "n": 2608,
+                "predicted": 0.5395,
+                "actual": 0.2857
+              },
+              {
+                "bin": "0.6-0.7",
+                "n": 643,
+                "predicted": 0.6232,
+                "actual": 0.3281
+              },
+              {
+                "bin": "0.7-0.8",
+                "n": 86,
+                "predicted": 0.7043,
+                "actual": 0.3488
+              }
+            ]
+          },
+          "day_cancel": {
+            "mae_expected": 5.33,
+            "r_expected": 0.0565,
+            "r_head_c": null,
+            "largest": [
+              {
+                "date": "2026-04-09",
+                "actual": 234,
+                "expected": 5.6,
+                "head_c": null
+              },
+              {
+                "date": "2026-02-08",
+                "actual": 169,
+                "expected": 4.7,
+                "head_c": null
+              },
+              {
+                "date": "2026-07-12",
+                "actual": 111,
+                "expected": 4.2,
+                "head_c": null
+              },
+              {
+                "date": "2026-01-10",
+                "actual": 24,
+                "expected": 11.5,
+                "head_c": null
+              },
+              {
+                "date": "2026-04-04",
+                "actual": 20,
+                "expected": 5.8,
+                "head_c": null
+              }
+            ]
+          },
+          "ci95": {
+            "log_loss": [
+              0.4924,
+              0.547
+            ],
+            "ap_cancel": [
+              0.0042,
+              0.0124
+            ],
+            "ap_delay": [
+              0.2533,
+              0.2887
+            ]
+          },
+          "flights": 154577,
+          "days": 324
+        }
+      }
+    }
+  }
+}

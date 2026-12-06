@@ -1,0 +1,2978 @@
+{
+  "model_version": "v2",
+  "feature_columns": {
+    "ops": [
+      "is_departure",
+      "is_international",
+      "plan_minute",
+      "tod_sin",
+      "tod_cos",
+      "doy_sin",
+      "doy_cos",
+      "weekday_0",
+      "weekday_1",
+      "weekday_2",
+      "weekday_3",
+      "weekday_4",
+      "weekday_5",
+      "weekday_6",
+      "ctx_dep_before_30",
+      "ctx_dep_after_30",
+      "ctx_arr_before_30",
+      "ctx_arr_after_30",
+      "ctx_all_before_180",
+      "fl_delay_28d",
+      "fl_cancel_28d",
+      "fl_n_28d",
+      "al_delay_28d",
+      "al_cancel_28d",
+      "cj_delay_28d",
+      "cj_cancel_28d",
+      "prev_cj_cancel_n",
+      "prev_cj_cancel_rate",
+      "prev_cj_delay_rate",
+      "prev_cj_evening_delay_rate",
+      "kr_holiday",
+      "kr_block_len",
+      "kr_block_day",
+      "kr_days_to_block",
+      "kr_days_from_block",
+      "foreign_holiday",
+      "foreign_holiday_missing",
+      "pair_exists",
+      "pair_ground_min",
+      "al_arr_35_90_n",
+      "al_arr_35_90_delay28",
+      "pair_arr_delay_28d",
+      "fl_rotation_delay_28d",
+      "route_daily_n",
+      "next_alt_gap_min",
+      "next_alt_missing",
+      "gmp_curfew_margin",
+      "gmp_curfew_na",
+      "is_last_of_route"
+    ],
+    "wx": [
+      "wx_wsd",
+      "wx_wdir_sin",
+      "wx_wdir_cos",
+      "wx_xwind",
+      "wx_along",
+      "wx_tmp",
+      "wx_reh",
+      "wx_dew_dep",
+      "wx_pty_0",
+      "wx_pty_1",
+      "wx_pty_2",
+      "wx_pty_3",
+      "wx_pty_4",
+      "wx_sky_1",
+      "wx_sky_3",
+      "wx_sky_4",
+      "wx_pcp",
+      "wx_pop",
+      "wx_sno",
+      "wx_day_max_wsd",
+      "wx_day_max_xwind",
+      "wx_day_pcp",
+      "wx_day_sno",
+      "wx_day_rain_hours",
+      "wx_issue_age_h",
+      "wx_missing",
+      "warn_wind",
+      "warn_snow",
+      "warn_rain",
+      "warn_severe",
+      "pre_wind",
+      "pre_snow",
+      "pre_rain"
+    ]
+  },
+  "variant": [
+    "full"
+  ],
+  "seed": 42,
+  "loss_weights": {
+    "cancel": 5.0,
+    "delay": 1.0,
+    "day": 0.1,
+    "minutes": 0.5
+  },
+  "design": "docs/reports/제주공항 0530 딥러닝 아키텍처 상세 설계도 (인코더·FFN 보강판, 논문 문체).html",
+  "inputs": {
+    "ops": 49,
+    "wx": 33,
+    "warnings": 7
+  },
+  "epochs_planned": 100,
+  "excluded_days": [
+    "2023-01-24",
+    "2023-04-05",
+    "2023-05-05",
+    "2023-08-09",
+    "2023-08-10",
+    "2023-12-21",
+    "2023-12-26",
+    "2024-01-23",
+    "2024-03-31",
+    "2024-04-01",
+    "2024-08-31",
+    "2024-09-01",
+    "2024-09-02",
+    "2024-09-03",
+    "2024-09-04",
+    "2024-09-05",
+    "2024-12-04",
+    "2025-01-09",
+    "2025-01-11",
+    "2025-02-07",
+    "2025-02-15",
+    "2025-02-16",
+    "2025-03-09",
+    "2025-03-10"
+  ],
+  "folds": {
+    "ratio": {
+      "split": {
+        "train": [
+          "2023-01-01",
+          "2025-09-28"
+        ],
+        "valid": [
+          "2025-09-28",
+          "2026-04-27"
+        ],
+        "test": [
+          "2026-04-27",
+          "2026-11-20"
+        ]
+      },
+      "rows": {
+        "train": 475193,
+        "valid": 102191,
+        "test": 101623
+      },
+      "days": {
+        "train": 1001,
+        "valid": 211,
+        "test": 208
+      },
+      "parameters": 238806,
+      "epochs_run": 16,
+      "best_epoch": 6,
+      "valid_score": [
+        0.22385,
+        0.24122,
+        0.25525,
+        0.2581,
+        0.24969,
+        0.2817,
+        0.26081,
+        0.27569,
+        0.28158,
+        0.26508,
+        0.26934,
+        0.26866,
+        0.27629,
+        0.26987,
+        0.2702,
+        0.27498
+      ],
+      "calibration": {
+        "method": "platt (cancel)",
+        "cancel_scale_bias": [
+          2.053614616394043,
+          -1.9799697399139404
+        ],
+        "delay_scale_bias": [
+          0.9495021104812622,
+          0.0
+        ],
+        "valid_mean_cancel_temperature": 0.02009,
+        "valid_actual_cancel": 0.00682
+      },
+      "alerts": {
+        "thresholds": {
+          "주의": 0.015225411392748356,
+          "유력": 0.3
+        },
+        "initial": {
+          "주의": 0.1,
+          "유력": 0.3
+        },
+        "targets": {
+          "주의": [
+            "recall",
+            0.8
+          ],
+          "유력": [
+            "precision",
+            0.5
+          ]
+        }
+      },
+      "valid": {
+        "log_loss": 0.4458,
+        "ap_cancel": 0.1364,
+        "ap_delay": 0.4387,
+        "recall_cancel_top5pct": 0.6901,
+        "cancel_alerts": {
+          "주의": {
+            "threshold": 0.01523,
+            "flagged": 7468,
+            "precision": 0.0734,
+            "recall": 0.8012
+          },
+          "유력": {
+            "threshold": 0.3,
+            "flagged": 65,
+            "precision": 0.0462,
+            "recall": 0.0044
+          }
+        },
+        "calibration": {
+          "cancel": [
+            {
+              "bin": "0.0-0.1",
+              "n": 98559,
+              "predicted": 0.0039,
+              "actual": 0.0041
+            },
+            {
+              "bin": "0.1-0.2",
+              "n": 1326,
+              "predicted": 0.1415,
+              "actual": 0.1327
+            },
+            {
+              "bin": "0.2-0.3",
+              "n": 397,
+              "predicted": 0.2356,
+              "actual": 0.2645
+            },
+            {
+              "bin": "0.3-0.4",
+              "n": 58,
+              "predicted": 0.3355,
+              "actual": 0.0517
+            },
+            {
+              "bin": "0.4-0.5",
+              "n": 7,
+              "predicted": 0.4138,
+              "actual": 0.0
+            }
+          ],
+          "delay": [
+            {
+              "bin": "0.0-0.1",
+              "n": 37158,
+              "predicted": 0.062,
+              "actual": 0.0641
+            },
+            {
+              "bin": "0.1-0.2",
+              "n": 26000,
+              "predicted": 0.1435,
+              "actual": 0.1458
+            },
+            {
+              "bin": "0.2-0.3",
+              "n": 13087,
+              "predicted": 0.2457,
+              "actual": 0.2289
+            },
+            {
+              "bin": "0.3-0.4",
+              "n": 8614,
+              "predicted": 0.3469,
+              "actual": 0.3118
+            },
+            {
+              "bin": "0.4-0.5",
+              "n": 6276,
+              "predicted": 0.4483,
+              "actual": 0.4103
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 5041,
+              "predicted": 0.5483,
+              "actual": 0.4761
+            },
+            {
+              "bin": "0.6-0.7",
+              "n": 3238,
+              "predicted": 0.6444,
+              "actual": 0.5871
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 919,
+              "predicted": 0.7327,
+              "actual": 0.6964
+            },
+            {
+              "bin": "0.8-0.9",
+              "n": 14,
+              "predicted": 0.8092,
+              "actual": 0.6429
+            }
+          ]
+        },
+        "day_cancel": {
+          "mae_expected": 4.088,
+          "r_expected": 0.476,
+          "r_head_c": 0.4844,
+          "largest": [
+            {
+              "date": "2026-04-09",
+              "actual": 234,
+              "expected": 74.3,
+              "head_c": 58.0
+            },
+            {
+              "date": "2026-02-08",
+              "actual": 169,
+              "expected": 14.3,
+              "head_c": 3.8
+            },
+            {
+              "date": "2025-12-25",
+              "actual": 25,
+              "expected": 37.1,
+              "head_c": 28.0
+            },
+            {
+              "date": "2026-01-10",
+              "actual": 24,
+              "expected": 11.3,
+              "head_c": 2.2
+            },
+            {
+              "date": "2026-04-04",
+              "actual": 20,
+              "expected": 5.7,
+              "head_c": 1.4
+            }
+          ]
+        },
+        "ci95": {
+          "log_loss": [
+            0.4204,
+            0.4754
+          ],
+          "ap_cancel": [
+            0.0179,
+            0.4322
+          ],
+          "ap_delay": [
+            0.4035,
+            0.4778
+          ]
+        },
+        "flights": 100347,
+        "days": 211,
+        "label_coverage_by_day": {
+          "2025-09-28": {
+            "labelled": 502,
+            "scheduled": 509,
+            "scored": true
+          },
+          "2025-09-29": {
+            "labelled": 509,
+            "scheduled": 512,
+            "scored": true
+          },
+          "2025-09-30": {
+            "labelled": 502,
+            "scheduled": 505,
+            "scored": true
+          },
+          "2025-10-01": {
+            "labelled": 520,
+            "scheduled": 524,
+            "scored": true
+          },
+          "2025-10-02": {
+            "labelled": 503,
+            "scheduled": 507,
+            "scored": true
+          },
+          "2025-10-03": {
+            "labelled": 510,
+            "scheduled": 519,
+            "scored": true
+          },
+          "2025-10-04": {
+            "labelled": 512,
+            "scheduled": 516,
+            "scored": true
+          },
+          "2025-10-05": {
+            "labelled": 512,
+            "scheduled": 518,
+            "scored": true
+          },
+          "2025-10-06": {
+            "labelled": 519,
+            "scheduled": 522,
+            "scored": true
+          },
+          "2025-10-07": {
+            "labelled": 510,
+            "scheduled": 513,
+            "scored": true
+          },
+          "2025-10-08": {
+            "labelled": 521,
+            "scheduled": 526,
+            "scored": true
+          },
+          "2025-10-09": {
+            "labelled": 501,
+            "scheduled": 506,
+            "scored": true
+          },
+          "2025-10-10": {
+            "labelled": 512,
+            "scheduled": 517,
+            "scored": true
+          },
+          "2025-10-11": {
+            "labelled": 510,
+            "scheduled": 513,
+            "scored": true
+          },
+          "2025-10-12": {
+            "labelled": 501,
+            "scheduled": 510,
+            "scored": true
+          },
+          "2025-10-13": {
+            "labelled": 510,
+            "scheduled": 515,
+            "scored": true
+          },
+          "2025-10-14": {
+            "labelled": 507,
+            "scheduled": 511,
+            "scored": true
+          },
+          "2025-10-15": {
+            "labelled": 513,
+            "scheduled": 523,
+            "scored": true
+          },
+          "2025-10-16": {
+            "labelled": 495,
+            "scheduled": 502,
+            "scored": true
+          },
+          "2025-10-17": {
+            "labelled": 509,
+            "scheduled": 519,
+            "scored": true
+          },
+          "2025-10-18": {
+            "labelled": 507,
+            "scheduled": 514,
+            "scored": true
+          },
+          "2025-10-19": {
+            "labelled": 498,
+            "scheduled": 510,
+            "scored": true
+          },
+          "2025-10-20": {
+            "labelled": 519,
+            "scheduled": 522,
+            "scored": true
+          },
+          "2025-10-21": {
+            "labelled": 506,
+            "scheduled": 514,
+            "scored": true
+          },
+          "2025-10-22": {
+            "labelled": 514,
+            "scheduled": 527,
+            "scored": true
+          },
+          "2025-10-23": {
+            "labelled": 500,
+            "scheduled": 506,
+            "scored": true
+          },
+          "2025-10-24": {
+            "labelled": 518,
+            "scheduled": 525,
+            "scored": true
+          },
+          "2025-10-25": {
+            "labelled": 504,
+            "scheduled": 517,
+            "scored": true
+          },
+          "2025-10-26": {
+            "labelled": 454,
+            "scheduled": 460,
+            "scored": true
+          },
+          "2025-10-27": {
+            "labelled": 476,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2025-10-28": {
+            "labelled": 463,
+            "scheduled": 466,
+            "scored": true
+          },
+          "2025-10-29": {
+            "labelled": 469,
+            "scheduled": 472,
+            "scored": true
+          },
+          "2025-10-30": {
+            "labelled": 464,
+            "scheduled": 468,
+            "scored": true
+          },
+          "2025-10-31": {
+            "labelled": 473,
+            "scheduled": 477,
+            "scored": true
+          },
+          "2025-11-01": {
+            "labelled": 470,
+            "scheduled": 474,
+            "scored": true
+          },
+          "2025-11-02": {
+            "labelled": 465,
+            "scheduled": 469,
+            "scored": true
+          },
+          "2025-11-03": {
+            "labelled": 476,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2025-11-04": {
+            "labelled": 470,
+            "scheduled": 472,
+            "scored": true
+          },
+          "2025-11-05": {
+            "labelled": 474,
+            "scheduled": 474,
+            "scored": true
+          },
+          "2025-11-06": {
+            "labelled": 468,
+            "scheduled": 470,
+            "scored": true
+          },
+          "2025-11-07": {
+            "labelled": 478,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2025-11-08": {
+            "labelled": 483,
+            "scheduled": 485,
+            "scored": true
+          },
+          "2025-11-09": {
+            "labelled": 474,
+            "scheduled": 478,
+            "scored": true
+          },
+          "2025-11-10": {
+            "labelled": 485,
+            "scheduled": 487,
+            "scored": true
+          },
+          "2025-11-11": {
+            "labelled": 472,
+            "scheduled": 473,
+            "scored": true
+          },
+          "2025-11-12": {
+            "labelled": 469,
+            "scheduled": 473,
+            "scored": true
+          },
+          "2025-11-13": {
+            "labelled": 463,
+            "scheduled": 469,
+            "scored": true
+          },
+          "2025-11-14": {
+            "labelled": 478,
+            "scheduled": 486,
+            "scored": true
+          },
+          "2025-11-15": {
+            "labelled": 487,
+            "scheduled": 492,
+            "scored": true
+          },
+          "2025-11-16": {
+            "labelled": 479,
+            "scheduled": 482,
+            "scored": true
+          },
+          "2025-11-17": {
+            "labelled": 490,
+            "scheduled": 494,
+            "scored": true
+          },
+          "2025-11-18": {
+            "labelled": 478,
+            "scheduled": 482,
+            "scored": true
+          },
+          "2025-11-19": {
+            "labelled": 478,
+            "scheduled": 484,
+            "scored": true
+          },
+          "2025-11-20": {
+            "labelled": 475,
+            "scheduled": 480,
+            "scored": true
+          },
+          "2025-11-21": {
+            "labelled": 489,
+            "scheduled": 494,
+            "scored": true
+          },
+          "2025-11-22": {
+            "labelled": 491,
+            "scheduled": 494,
+            "scored": true
+          },
+          "2025-11-23": {
+            "labelled": 487,
+            "scheduled": 490,
+            "scored": true
+          },
+          "2025-11-24": {
+            "labelled": 484,
+            "scheduled": 487,
+            "scored": true
+          },
+          "2025-11-25": {
+            "labelled": 471,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2025-11-26": {
+            "labelled": 480,
+            "scheduled": 486,
+            "scored": true
+          },
+          "2025-11-27": {
+            "labelled": 471,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2025-11-28": {
+            "labelled": 484,
+            "scheduled": 490,
+            "scored": true
+          },
+          "2025-11-29": {
+            "labelled": 480,
+            "scheduled": 488,
+            "scored": true
+          },
+          "2025-11-30": {
+            "labelled": 478,
+            "scheduled": 483,
+            "scored": true
+          },
+          "2025-12-01": {
+            "labelled": 489,
+            "scheduled": 498,
+            "scored": true
+          },
+          "2025-12-02": {
+            "labelled": 475,
+            "scheduled": 490,
+            "scored": true
+          },
+          "2025-12-03": {
+            "labelled": 478,
+            "scheduled": 498,
+            "scored": true
+          },
+          "2025-12-04": {
+            "labelled": 474,
+            "scheduled": 487,
+            "scored": true
+          },
+          "2025-12-05": {
+            "labelled": 496,
+            "scheduled": 503,
+            "scored": true
+          },
+          "2025-12-06": {
+            "labelled": 488,
+            "scheduled": 495,
+            "scored": true
+          },
+          "2025-12-07": {
+            "labelled": 490,
+            "scheduled": 495,
+            "scored": true
+          },
+          "2025-12-08": {
+            "labelled": 486,
+            "scheduled": 496,
+            "scored": true
+          },
+          "2025-12-09": {
+            "labelled": 465,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2025-12-10": {
+            "labelled": 471,
+            "scheduled": 489,
+            "scored": true
+          },
+          "2025-12-11": {
+            "labelled": 455,
+            "scheduled": 475,
+            "scored": true
+          },
+          "2025-12-12": {
+            "labelled": 484,
+            "scheduled": 491,
+            "scored": true
+          },
+          "2025-12-13": {
+            "labelled": 464,
+            "scheduled": 474,
+            "scored": true
+          },
+          "2025-12-14": {
+            "labelled": 469,
+            "scheduled": 475,
+            "scored": true
+          },
+          "2025-12-15": {
+            "labelled": 457,
+            "scheduled": 471,
+            "scored": true
+          },
+          "2025-12-16": {
+            "labelled": 450,
+            "scheduled": 467,
+            "scored": true
+          },
+          "2025-12-17": {
+            "labelled": 453,
+            "scheduled": 473,
+            "scored": true
+          },
+          "2025-12-18": {
+            "labelled": 449,
+            "scheduled": 466,
+            "scored": true
+          },
+          "2025-12-19": {
+            "labelled": 472,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2025-12-20": {
+            "labelled": 476,
+            "scheduled": 485,
+            "scored": true
+          },
+          "2025-12-21": {
+            "labelled": 478,
+            "scheduled": 488,
+            "scored": true
+          },
+          "2025-12-22": {
+            "labelled": 480,
+            "scheduled": 495,
+            "scored": true
+          },
+          "2025-12-23": {
+            "labelled": 470,
+            "scheduled": 487,
+            "scored": true
+          },
+          "2025-12-24": {
+            "labelled": 486,
+            "scheduled": 495,
+            "scored": true
+          },
+          "2025-12-25": {
+            "labelled": 479,
+            "scheduled": 489,
+            "scored": true
+          },
+          "2025-12-26": {
+            "labelled": 479,
+            "scheduled": 501,
+            "scored": true
+          },
+          "2025-12-27": {
+            "labelled": 489,
+            "scheduled": 498,
+            "scored": true
+          },
+          "2025-12-28": {
+            "labelled": 494,
+            "scheduled": 501,
+            "scored": true
+          },
+          "2025-12-29": {
+            "labelled": 486,
+            "scheduled": 500,
+            "scored": true
+          },
+          "2025-12-30": {
+            "labelled": 471,
+            "scheduled": 489,
+            "scored": true
+          },
+          "2025-12-31": {
+            "labelled": 484,
+            "scheduled": 495,
+            "scored": true
+          },
+          "2026-01-01": {
+            "labelled": 472,
+            "scheduled": 478,
+            "scored": true
+          },
+          "2026-01-02": {
+            "labelled": 469,
+            "scheduled": 490,
+            "scored": true
+          },
+          "2026-01-03": {
+            "labelled": 473,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2026-01-04": {
+            "labelled": 479,
+            "scheduled": 484,
+            "scored": true
+          },
+          "2026-01-05": {
+            "labelled": 486,
+            "scheduled": 492,
+            "scored": true
+          },
+          "2026-01-06": {
+            "labelled": 463,
+            "scheduled": 477,
+            "scored": true
+          },
+          "2026-01-07": {
+            "labelled": 478,
+            "scheduled": 490,
+            "scored": true
+          },
+          "2026-01-08": {
+            "labelled": 460,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2026-01-09": {
+            "labelled": 476,
+            "scheduled": 493,
+            "scored": true
+          },
+          "2026-01-10": {
+            "labelled": 476,
+            "scheduled": 487,
+            "scored": true
+          },
+          "2026-01-11": {
+            "labelled": 477,
+            "scheduled": 488,
+            "scored": true
+          },
+          "2026-01-12": {
+            "labelled": 481,
+            "scheduled": 494,
+            "scored": true
+          },
+          "2026-01-13": {
+            "labelled": 469,
+            "scheduled": 483,
+            "scored": true
+          },
+          "2026-01-14": {
+            "labelled": 476,
+            "scheduled": 488,
+            "scored": true
+          },
+          "2026-01-15": {
+            "labelled": 462,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2026-01-16": {
+            "labelled": 478,
+            "scheduled": 493,
+            "scored": true
+          },
+          "2026-01-17": {
+            "labelled": 479,
+            "scheduled": 486,
+            "scored": true
+          },
+          "2026-01-18": {
+            "labelled": 481,
+            "scheduled": 488,
+            "scored": true
+          },
+          "2026-01-19": {
+            "labelled": 481,
+            "scheduled": 494,
+            "scored": true
+          },
+          "2026-01-20": {
+            "labelled": 466,
+            "scheduled": 482,
+            "scored": true
+          },
+          "2026-01-21": {
+            "labelled": 478,
+            "scheduled": 490,
+            "scored": true
+          },
+          "2026-01-22": {
+            "labelled": 461,
+            "scheduled": 478,
+            "scored": true
+          },
+          "2026-01-23": {
+            "labelled": 479,
+            "scheduled": 490,
+            "scored": true
+          },
+          "2026-01-24": {
+            "labelled": 478,
+            "scheduled": 484,
+            "scored": true
+          },
+          "2026-01-25": {
+            "labelled": 479,
+            "scheduled": 485,
+            "scored": true
+          },
+          "2026-01-26": {
+            "labelled": 480,
+            "scheduled": 489,
+            "scored": true
+          },
+          "2026-01-27": {
+            "labelled": 464,
+            "scheduled": 477,
+            "scored": true
+          },
+          "2026-01-28": {
+            "labelled": 474,
+            "scheduled": 486,
+            "scored": true
+          },
+          "2026-01-29": {
+            "labelled": 450,
+            "scheduled": 466,
+            "scored": true
+          },
+          "2026-01-30": {
+            "labelled": 470,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2026-01-31": {
+            "labelled": 465,
+            "scheduled": 473,
+            "scored": true
+          },
+          "2026-02-01": {
+            "labelled": 467,
+            "scheduled": 477,
+            "scored": true
+          },
+          "2026-02-02": {
+            "labelled": 471,
+            "scheduled": 480,
+            "scored": true
+          },
+          "2026-02-03": {
+            "labelled": 462,
+            "scheduled": 469,
+            "scored": true
+          },
+          "2026-02-04": {
+            "labelled": 468,
+            "scheduled": 477,
+            "scored": true
+          },
+          "2026-02-05": {
+            "labelled": 458,
+            "scheduled": 465,
+            "scored": true
+          },
+          "2026-02-06": {
+            "labelled": 466,
+            "scheduled": 478,
+            "scored": true
+          },
+          "2026-02-07": {
+            "labelled": 466,
+            "scheduled": 473,
+            "scored": true
+          },
+          "2026-02-08": {
+            "labelled": 453,
+            "scheduled": 476,
+            "scored": true
+          },
+          "2026-02-09": {
+            "labelled": 468,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2026-02-10": {
+            "labelled": 463,
+            "scheduled": 469,
+            "scored": true
+          },
+          "2026-02-11": {
+            "labelled": 463,
+            "scheduled": 472,
+            "scored": true
+          },
+          "2026-02-12": {
+            "labelled": 464,
+            "scheduled": 471,
+            "scored": true
+          },
+          "2026-02-13": {
+            "labelled": 474,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2026-02-14": {
+            "labelled": 477,
+            "scheduled": 482,
+            "scored": true
+          },
+          "2026-02-15": {
+            "labelled": 478,
+            "scheduled": 485,
+            "scored": true
+          },
+          "2026-02-16": {
+            "labelled": 480,
+            "scheduled": 487,
+            "scored": true
+          },
+          "2026-02-17": {
+            "labelled": 472,
+            "scheduled": 478,
+            "scored": true
+          },
+          "2026-02-18": {
+            "labelled": 479,
+            "scheduled": 484,
+            "scored": true
+          },
+          "2026-02-19": {
+            "labelled": 466,
+            "scheduled": 474,
+            "scored": true
+          },
+          "2026-02-20": {
+            "labelled": 469,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2026-02-21": {
+            "labelled": 472,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2026-02-22": {
+            "labelled": 472,
+            "scheduled": 484,
+            "scored": true
+          },
+          "2026-02-23": {
+            "labelled": 469,
+            "scheduled": 482,
+            "scored": true
+          },
+          "2026-02-24": {
+            "labelled": 469,
+            "scheduled": 476,
+            "scored": true
+          },
+          "2026-02-25": {
+            "labelled": 470,
+            "scheduled": 478,
+            "scored": true
+          },
+          "2026-02-26": {
+            "labelled": 465,
+            "scheduled": 471,
+            "scored": true
+          },
+          "2026-02-27": {
+            "labelled": 471,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2026-02-28": {
+            "labelled": 475,
+            "scheduled": 482,
+            "scored": true
+          },
+          "2026-03-01": {
+            "labelled": 478,
+            "scheduled": 485,
+            "scored": true
+          },
+          "2026-03-02": {
+            "labelled": 479,
+            "scheduled": 489,
+            "scored": true
+          },
+          "2026-03-03": {
+            "labelled": 462,
+            "scheduled": 469,
+            "scored": true
+          },
+          "2026-03-04": {
+            "labelled": 455,
+            "scheduled": 471,
+            "scored": true
+          },
+          "2026-03-05": {
+            "labelled": 444,
+            "scheduled": 460,
+            "scored": true
+          },
+          "2026-03-06": {
+            "labelled": 462,
+            "scheduled": 474,
+            "scored": true
+          },
+          "2026-03-07": {
+            "labelled": 455,
+            "scheduled": 470,
+            "scored": true
+          },
+          "2026-03-08": {
+            "labelled": 460,
+            "scheduled": 470,
+            "scored": true
+          },
+          "2026-03-09": {
+            "labelled": 459,
+            "scheduled": 474,
+            "scored": true
+          },
+          "2026-03-10": {
+            "labelled": 442,
+            "scheduled": 460,
+            "scored": true
+          },
+          "2026-03-11": {
+            "labelled": 456,
+            "scheduled": 473,
+            "scored": true
+          },
+          "2026-03-12": {
+            "labelled": 443,
+            "scheduled": 459,
+            "scored": true
+          },
+          "2026-03-13": {
+            "labelled": 462,
+            "scheduled": 474,
+            "scored": true
+          },
+          "2026-03-14": {
+            "labelled": 458,
+            "scheduled": 469,
+            "scored": true
+          },
+          "2026-03-15": {
+            "labelled": 460,
+            "scheduled": 469,
+            "scored": true
+          },
+          "2026-03-16": {
+            "labelled": 457,
+            "scheduled": 473,
+            "scored": true
+          },
+          "2026-03-17": {
+            "labelled": 441,
+            "scheduled": 459,
+            "scored": true
+          },
+          "2026-03-18": {
+            "labelled": 449,
+            "scheduled": 471,
+            "scored": true
+          },
+          "2026-03-19": {
+            "labelled": 450,
+            "scheduled": 457,
+            "scored": true
+          },
+          "2026-03-20": {
+            "labelled": 467,
+            "scheduled": 475,
+            "scored": true
+          },
+          "2026-03-21": {
+            "labelled": 463,
+            "scheduled": 470,
+            "scored": true
+          },
+          "2026-03-22": {
+            "labelled": 466,
+            "scheduled": 472,
+            "scored": true
+          },
+          "2026-03-23": {
+            "labelled": 466,
+            "scheduled": 475,
+            "scored": true
+          },
+          "2026-03-24": {
+            "labelled": 453,
+            "scheduled": 460,
+            "scored": true
+          },
+          "2026-03-25": {
+            "labelled": 466,
+            "scheduled": 474,
+            "scored": true
+          },
+          "2026-03-26": {
+            "labelled": 455,
+            "scheduled": 462,
+            "scored": true
+          },
+          "2026-03-27": {
+            "labelled": 475,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2026-03-28": {
+            "labelled": 462,
+            "scheduled": 474,
+            "scored": true
+          },
+          "2026-03-29": {
+            "labelled": 481,
+            "scheduled": 485,
+            "scored": true
+          },
+          "2026-03-30": {
+            "labelled": 490,
+            "scheduled": 491,
+            "scored": true
+          },
+          "2026-03-31": {
+            "labelled": 477,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2026-04-01": {
+            "labelled": 487,
+            "scheduled": 492,
+            "scored": true
+          },
+          "2026-04-02": {
+            "labelled": 482,
+            "scheduled": 483,
+            "scored": true
+          },
+          "2026-04-03": {
+            "labelled": 495,
+            "scheduled": 497,
+            "scored": true
+          },
+          "2026-04-04": {
+            "labelled": 481,
+            "scheduled": 488,
+            "scored": true
+          },
+          "2026-04-05": {
+            "labelled": 486,
+            "scheduled": 492,
+            "scored": true
+          },
+          "2026-04-06": {
+            "labelled": 485,
+            "scheduled": 494,
+            "scored": true
+          },
+          "2026-04-07": {
+            "labelled": 463,
+            "scheduled": 472,
+            "scored": true
+          },
+          "2026-04-08": {
+            "labelled": 473,
+            "scheduled": 482,
+            "scored": true
+          },
+          "2026-04-09": {
+            "labelled": 466,
+            "scheduled": 475,
+            "scored": true
+          },
+          "2026-04-10": {
+            "labelled": 481,
+            "scheduled": 488,
+            "scored": true
+          },
+          "2026-04-11": {
+            "labelled": 476,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2026-04-12": {
+            "labelled": 473,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2026-04-13": {
+            "labelled": 479,
+            "scheduled": 485,
+            "scored": true
+          },
+          "2026-04-14": {
+            "labelled": 447,
+            "scheduled": 455,
+            "scored": true
+          },
+          "2026-04-15": {
+            "labelled": 458,
+            "scheduled": 469,
+            "scored": true
+          },
+          "2026-04-16": {
+            "labelled": 452,
+            "scheduled": 460,
+            "scored": true
+          },
+          "2026-04-17": {
+            "labelled": 467,
+            "scheduled": 472,
+            "scored": true
+          },
+          "2026-04-18": {
+            "labelled": 456,
+            "scheduled": 462,
+            "scored": true
+          },
+          "2026-04-19": {
+            "labelled": 453,
+            "scheduled": 463,
+            "scored": true
+          },
+          "2026-04-20": {
+            "labelled": 460,
+            "scheduled": 471,
+            "scored": true
+          },
+          "2026-04-21": {
+            "labelled": 437,
+            "scheduled": 451,
+            "scored": true
+          },
+          "2026-04-22": {
+            "labelled": 456,
+            "scheduled": 470,
+            "scored": true
+          },
+          "2026-04-23": {
+            "labelled": 456,
+            "scheduled": 462,
+            "scored": true
+          },
+          "2026-04-24": {
+            "labelled": 469,
+            "scheduled": 474,
+            "scored": true
+          },
+          "2026-04-25": {
+            "labelled": 459,
+            "scheduled": 465,
+            "scored": true
+          },
+          "2026-04-26": {
+            "labelled": 463,
+            "scheduled": 465,
+            "scored": true
+          }
+        },
+        "cancel_alerts_initial": {
+          "주의": {
+            "threshold": 0.1,
+            "flagged": 1788,
+            "precision": 0.1588,
+            "recall": 0.4152
+          },
+          "유력": {
+            "threshold": 0.3,
+            "flagged": 65,
+            "precision": 0.0462,
+            "recall": 0.0044
+          }
+        },
+        "base_rate": {
+          "log_loss": 0.5154,
+          "ap_cancel": 0.0099,
+          "ap_delay": 0.289,
+          "recall_cancel_top5pct": 0.0848,
+          "cancel_alerts": {
+            "주의": {
+              "threshold": 0.1,
+              "flagged": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "유력": {
+              "threshold": 0.3,
+              "flagged": 0,
+              "precision": null,
+              "recall": 0.0
+            }
+          },
+          "calibration": {
+            "cancel": [
+              {
+                "bin": "0.0-0.1",
+                "n": 100347,
+                "predicted": 0.011,
+                "actual": 0.0068
+              }
+            ],
+            "delay": [
+              {
+                "bin": "0.0-0.1",
+                "n": 13187,
+                "predicted": 0.0676,
+                "actual": 0.0767
+              },
+              {
+                "bin": "0.1-0.2",
+                "n": 32983,
+                "predicted": 0.15,
+                "actual": 0.1395
+              },
+              {
+                "bin": "0.2-0.3",
+                "n": 31528,
+                "predicted": 0.247,
+                "actual": 0.211
+              },
+              {
+                "bin": "0.3-0.4",
+                "n": 16530,
+                "predicted": 0.343,
+                "actual": 0.2988
+              },
+              {
+                "bin": "0.4-0.5",
+                "n": 4931,
+                "predicted": 0.4423,
+                "actual": 0.3616
+              },
+              {
+                "bin": "0.5-0.6",
+                "n": 642,
+                "predicted": 0.5324,
+                "actual": 0.3131
+              },
+              {
+                "bin": "0.6-0.7",
+                "n": 483,
+                "predicted": 0.6273,
+                "actual": 0.3085
+              },
+              {
+                "bin": "0.7-0.8",
+                "n": 63,
+                "predicted": 0.7035,
+                "actual": 0.619
+              }
+            ]
+          },
+          "day_cancel": {
+            "mae_expected": 6.701,
+            "r_expected": 0.0482,
+            "r_head_c": null,
+            "largest": [
+              {
+                "date": "2026-04-09",
+                "actual": 234,
+                "expected": 5.5,
+                "head_c": null
+              },
+              {
+                "date": "2026-02-08",
+                "actual": 169,
+                "expected": 6.3,
+                "head_c": null
+              },
+              {
+                "date": "2025-12-25",
+                "actual": 25,
+                "expected": 9.3,
+                "head_c": null
+              },
+              {
+                "date": "2026-01-10",
+                "actual": 24,
+                "expected": 10.0,
+                "head_c": null
+              },
+              {
+                "date": "2026-04-04",
+                "actual": 20,
+                "expected": 5.7,
+                "head_c": null
+              }
+            ]
+          },
+          "ci95": {
+            "log_loss": [
+              0.4834,
+              0.5615
+            ],
+            "ap_cancel": [
+              0.0061,
+              0.0167
+            ],
+            "ap_delay": [
+              0.2719,
+              0.3085
+            ]
+          },
+          "flights": 100347,
+          "days": 211
+        },
+        "delay_minutes": {
+          "model": {
+            "flights": 99260,
+            "mae": 7.89,
+            "median_ae": 3.26,
+            "mae_delayed": 25.59,
+            "mae_on_time": 3.7,
+            "mae_log1p": 0.9341,
+            "spearman": 0.5015,
+            "mean_pred": 5.43,
+            "mean_actual": 9.58
+          },
+          "base_rate": {
+            "flights": 99260,
+            "mae": 8.78,
+            "median_ae": 3.84,
+            "mae_delayed": 30.17,
+            "mae_on_time": 3.72,
+            "mae_log1p": 1.1176,
+            "spearman": 0.2821,
+            "mean_pred": 4.34,
+            "mean_actual": 9.58
+          }
+        },
+        "note": "in-sample: this period picks the epoch, the calibration and the alert thresholds"
+      },
+      "test": {
+        "log_loss": 0.436,
+        "ap_cancel": 0.0137,
+        "ap_delay": 0.4584,
+        "recall_cancel_top5pct": 0.3105,
+        "cancel_alerts": {
+          "주의": {
+            "threshold": 0.01523,
+            "flagged": 6256,
+            "precision": 0.0145,
+            "recall": 0.3669
+          },
+          "유력": {
+            "threshold": 0.3,
+            "flagged": 5,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "calibration": {
+          "cancel": [
+            {
+              "bin": "0.0-0.1",
+              "n": 99686,
+              "predicted": 0.0041,
+              "actual": 0.0024
+            },
+            {
+              "bin": "0.1-0.2",
+              "n": 526,
+              "predicted": 0.135,
+              "actual": 0.0114
+            },
+            {
+              "bin": "0.2-0.3",
+              "n": 120,
+              "predicted": 0.2289,
+              "actual": 0.025
+            },
+            {
+              "bin": "0.3-0.4",
+              "n": 5,
+              "predicted": 0.316,
+              "actual": 0.0
+            }
+          ],
+          "delay": [
+            {
+              "bin": "0.0-0.1",
+              "n": 40748,
+              "predicted": 0.0605,
+              "actual": 0.063
+            },
+            {
+              "bin": "0.1-0.2",
+              "n": 24362,
+              "predicted": 0.143,
+              "actual": 0.1627
+            },
+            {
+              "bin": "0.2-0.3",
+              "n": 12395,
+              "predicted": 0.2457,
+              "actual": 0.2457
+            },
+            {
+              "bin": "0.3-0.4",
+              "n": 7956,
+              "predicted": 0.3472,
+              "actual": 0.3218
+            },
+            {
+              "bin": "0.4-0.5",
+              "n": 5819,
+              "predicted": 0.4482,
+              "actual": 0.4056
+            },
+            {
+              "bin": "0.5-0.6",
+              "n": 4654,
+              "predicted": 0.5479,
+              "actual": 0.5084
+            },
+            {
+              "bin": "0.6-0.7",
+              "n": 3222,
+              "predicted": 0.646,
+              "actual": 0.599
+            },
+            {
+              "bin": "0.7-0.8",
+              "n": 1136,
+              "predicted": 0.7362,
+              "actual": 0.7086
+            },
+            {
+              "bin": "0.8-0.9",
+              "n": 45,
+              "predicted": 0.815,
+              "actual": 0.8444
+            }
+          ]
+        },
+        "day_cancel": {
+          "mae_expected": 2.794,
+          "r_expected": 0.1121,
+          "r_head_c": 0.0451,
+          "largest": [
+            {
+              "date": "2026-07-12",
+              "actual": 111,
+              "expected": 7.5,
+              "head_c": 1.1
+            },
+            {
+              "date": "2026-10-18",
+              "actual": 18,
+              "expected": 2.3,
+              "head_c": 0.5
+            },
+            {
+              "date": "2026-07-11",
+              "actual": 13,
+              "expected": 5.5,
+              "head_c": 0.3
+            },
+            {
+              "date": "2026-07-13",
+              "actual": 7,
+              "expected": 2.4,
+              "head_c": 0.4
+            },
+            {
+              "date": "2026-11-19",
+              "actual": 6,
+              "expected": 65.2,
+              "head_c": 51.1
+            }
+          ]
+        },
+        "ci95": {
+          "log_loss": [
+            0.4133,
+            0.4606
+          ],
+          "ap_cancel": [
+            0.0068,
+            0.0272
+          ],
+          "ap_delay": [
+            0.4307,
+            0.4892
+          ]
+        },
+        "flights": 100337,
+        "days": 208,
+        "label_coverage_by_day": {
+          "2026-04-27": {
+            "labelled": 472,
+            "scheduled": 476,
+            "scored": true
+          },
+          "2026-04-28": {
+            "labelled": 452,
+            "scheduled": 458,
+            "scored": true
+          },
+          "2026-04-29": {
+            "labelled": 465,
+            "scheduled": 476,
+            "scored": true
+          },
+          "2026-04-30": {
+            "labelled": 491,
+            "scheduled": 496,
+            "scored": true
+          },
+          "2026-05-01": {
+            "labelled": 506,
+            "scheduled": 508,
+            "scored": true
+          },
+          "2026-05-02": {
+            "labelled": 500,
+            "scheduled": 501,
+            "scored": true
+          },
+          "2026-05-03": {
+            "labelled": 498,
+            "scheduled": 502,
+            "scored": true
+          },
+          "2026-05-04": {
+            "labelled": 508,
+            "scheduled": 511,
+            "scored": true
+          },
+          "2026-05-05": {
+            "labelled": 492,
+            "scheduled": 495,
+            "scored": true
+          },
+          "2026-05-06": {
+            "labelled": 496,
+            "scheduled": 498,
+            "scored": true
+          },
+          "2026-05-07": {
+            "labelled": 445,
+            "scheduled": 464,
+            "scored": true
+          },
+          "2026-05-08": {
+            "labelled": 473,
+            "scheduled": 480,
+            "scored": true
+          },
+          "2026-05-09": {
+            "labelled": 465,
+            "scheduled": 469,
+            "scored": true
+          },
+          "2026-05-10": {
+            "labelled": 463,
+            "scheduled": 473,
+            "scored": true
+          },
+          "2026-05-11": {
+            "labelled": 476,
+            "scheduled": 483,
+            "scored": true
+          },
+          "2026-05-12": {
+            "labelled": 452,
+            "scheduled": 465,
+            "scored": true
+          },
+          "2026-05-13": {
+            "labelled": 463,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2026-05-14": {
+            "labelled": 465,
+            "scheduled": 474,
+            "scored": true
+          },
+          "2026-05-15": {
+            "labelled": 483,
+            "scheduled": 490,
+            "scored": true
+          },
+          "2026-05-16": {
+            "labelled": 474,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2026-05-17": {
+            "labelled": 477,
+            "scheduled": 483,
+            "scored": true
+          },
+          "2026-05-18": {
+            "labelled": 476,
+            "scheduled": 482,
+            "scored": true
+          },
+          "2026-05-19": {
+            "labelled": 453,
+            "scheduled": 464,
+            "scored": true
+          },
+          "2026-05-20": {
+            "labelled": 465,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2026-05-21": {
+            "labelled": 464,
+            "scheduled": 471,
+            "scored": true
+          },
+          "2026-05-22": {
+            "labelled": 496,
+            "scheduled": 505,
+            "scored": true
+          },
+          "2026-05-23": {
+            "labelled": 493,
+            "scheduled": 496,
+            "scored": true
+          },
+          "2026-05-24": {
+            "labelled": 499,
+            "scheduled": 502,
+            "scored": true
+          },
+          "2026-05-25": {
+            "labelled": 493,
+            "scheduled": 497,
+            "scored": true
+          },
+          "2026-05-26": {
+            "labelled": 475,
+            "scheduled": 480,
+            "scored": true
+          },
+          "2026-05-27": {
+            "labelled": 464,
+            "scheduled": 491,
+            "scored": true
+          },
+          "2026-05-28": {
+            "labelled": 456,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2026-05-29": {
+            "labelled": 501,
+            "scheduled": 507,
+            "scored": true
+          },
+          "2026-05-30": {
+            "labelled": 495,
+            "scheduled": 498,
+            "scored": true
+          },
+          "2026-05-31": {
+            "labelled": 497,
+            "scheduled": 505,
+            "scored": true
+          },
+          "2026-06-01": {
+            "labelled": 474,
+            "scheduled": 480,
+            "scored": true
+          },
+          "2026-06-02": {
+            "labelled": 459,
+            "scheduled": 463,
+            "scored": true
+          },
+          "2026-06-03": {
+            "labelled": 472,
+            "scheduled": 475,
+            "scored": true
+          },
+          "2026-06-04": {
+            "labelled": 458,
+            "scheduled": 463,
+            "scored": true
+          },
+          "2026-06-05": {
+            "labelled": 470,
+            "scheduled": 476,
+            "scored": true
+          },
+          "2026-06-06": {
+            "labelled": 463,
+            "scheduled": 467,
+            "scored": true
+          },
+          "2026-06-07": {
+            "labelled": 466,
+            "scheduled": 469,
+            "scored": true
+          },
+          "2026-06-08": {
+            "labelled": 446,
+            "scheduled": 452,
+            "scored": true
+          },
+          "2026-06-09": {
+            "labelled": 419,
+            "scheduled": 427,
+            "scored": true
+          },
+          "2026-06-10": {
+            "labelled": 431,
+            "scheduled": 441,
+            "scored": true
+          },
+          "2026-06-11": {
+            "labelled": 409,
+            "scheduled": 417,
+            "scored": true
+          },
+          "2026-06-12": {
+            "labelled": 447,
+            "scheduled": 452,
+            "scored": true
+          },
+          "2026-06-13": {
+            "labelled": 448,
+            "scheduled": 451,
+            "scored": true
+          },
+          "2026-06-14": {
+            "labelled": 445,
+            "scheduled": 448,
+            "scored": true
+          },
+          "2026-06-15": {
+            "labelled": 453,
+            "scheduled": 463,
+            "scored": true
+          },
+          "2026-06-16": {
+            "labelled": 394,
+            "scheduled": 402,
+            "scored": true
+          },
+          "2026-06-17": {
+            "labelled": 414,
+            "scheduled": 421,
+            "scored": true
+          },
+          "2026-06-18": {
+            "labelled": 404,
+            "scheduled": 409,
+            "scored": true
+          },
+          "2026-06-19": {
+            "labelled": 453,
+            "scheduled": 457,
+            "scored": true
+          },
+          "2026-06-20": {
+            "labelled": 437,
+            "scheduled": 445,
+            "scored": true
+          },
+          "2026-06-21": {
+            "labelled": 447,
+            "scheduled": 447,
+            "scored": true
+          },
+          "2026-06-22": {
+            "labelled": 442,
+            "scheduled": 450,
+            "scored": true
+          },
+          "2026-06-23": {
+            "labelled": 398,
+            "scheduled": 407,
+            "scored": true
+          },
+          "2026-06-24": {
+            "labelled": 413,
+            "scheduled": 420,
+            "scored": true
+          },
+          "2026-06-25": {
+            "labelled": 404,
+            "scheduled": 409,
+            "scored": true
+          },
+          "2026-06-26": {
+            "labelled": 457,
+            "scheduled": 466,
+            "scored": true
+          },
+          "2026-06-27": {
+            "labelled": 449,
+            "scheduled": 451,
+            "scored": true
+          },
+          "2026-06-28": {
+            "labelled": 455,
+            "scheduled": 455,
+            "scored": true
+          },
+          "2026-06-29": {
+            "labelled": 454,
+            "scheduled": 464,
+            "scored": true
+          },
+          "2026-06-30": {
+            "labelled": 404,
+            "scheduled": 416,
+            "scored": true
+          },
+          "2026-07-01": {
+            "labelled": 422,
+            "scheduled": 438,
+            "scored": true
+          },
+          "2026-07-02": {
+            "labelled": 426,
+            "scheduled": 437,
+            "scored": true
+          },
+          "2026-07-03": {
+            "labelled": 460,
+            "scheduled": 469,
+            "scored": true
+          },
+          "2026-07-04": {
+            "labelled": 456,
+            "scheduled": 460,
+            "scored": true
+          },
+          "2026-07-05": {
+            "labelled": 457,
+            "scheduled": 459,
+            "scored": true
+          },
+          "2026-07-06": {
+            "labelled": 482,
+            "scheduled": 484,
+            "scored": true
+          },
+          "2026-07-07": {
+            "labelled": 468,
+            "scheduled": 472,
+            "scored": true
+          },
+          "2026-07-08": {
+            "labelled": 478,
+            "scheduled": 478,
+            "scored": true
+          },
+          "2026-07-09": {
+            "labelled": 469,
+            "scheduled": 472,
+            "scored": true
+          },
+          "2026-07-10": {
+            "labelled": 478,
+            "scheduled": 484,
+            "scored": true
+          },
+          "2026-07-11": {
+            "labelled": 457,
+            "scheduled": 482,
+            "scored": true
+          },
+          "2026-07-12": {
+            "labelled": 467,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2026-07-13": {
+            "labelled": 483,
+            "scheduled": 489,
+            "scored": true
+          },
+          "2026-07-14": {
+            "labelled": 477,
+            "scheduled": 482,
+            "scored": true
+          },
+          "2026-07-15": {
+            "labelled": 480,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2026-07-16": {
+            "labelled": 484,
+            "scheduled": 490,
+            "scored": true
+          },
+          "2026-07-17": {
+            "labelled": 496,
+            "scheduled": 501,
+            "scored": true
+          },
+          "2026-07-18": {
+            "labelled": 494,
+            "scheduled": 500,
+            "scored": true
+          },
+          "2026-07-19": {
+            "labelled": 502,
+            "scheduled": 506,
+            "scored": true
+          },
+          "2026-07-20": {
+            "labelled": 506,
+            "scheduled": 511,
+            "scored": true
+          },
+          "2026-07-21": {
+            "labelled": 504,
+            "scheduled": 508,
+            "scored": true
+          },
+          "2026-07-22": {
+            "labelled": 503,
+            "scheduled": 506,
+            "scored": true
+          },
+          "2026-07-23": {
+            "labelled": 504,
+            "scheduled": 508,
+            "scored": true
+          },
+          "2026-07-24": {
+            "labelled": 506,
+            "scheduled": 513,
+            "scored": true
+          },
+          "2026-07-25": {
+            "labelled": 496,
+            "scheduled": 507,
+            "scored": true
+          },
+          "2026-07-26": {
+            "labelled": 499,
+            "scheduled": 508,
+            "scored": true
+          },
+          "2026-07-27": {
+            "labelled": 507,
+            "scheduled": 513,
+            "scored": true
+          },
+          "2026-07-28": {
+            "labelled": 501,
+            "scheduled": 507,
+            "scored": true
+          },
+          "2026-07-29": {
+            "labelled": 504,
+            "scheduled": 509,
+            "scored": true
+          },
+          "2026-07-30": {
+            "labelled": 503,
+            "scheduled": 507,
+            "scored": true
+          },
+          "2026-07-31": {
+            "labelled": 499,
+            "scheduled": 511,
+            "scored": true
+          },
+          "2026-08-01": {
+            "labelled": 513,
+            "scheduled": 519,
+            "scored": true
+          },
+          "2026-08-02": {
+            "labelled": 509,
+            "scheduled": 516,
+            "scored": true
+          },
+          "2026-08-03": {
+            "labelled": 515,
+            "scheduled": 522,
+            "scored": true
+          },
+          "2026-08-04": {
+            "labelled": 508,
+            "scheduled": 513,
+            "scored": true
+          },
+          "2026-08-05": {
+            "labelled": 514,
+            "scheduled": 517,
+            "scored": true
+          },
+          "2026-08-06": {
+            "labelled": 508,
+            "scheduled": 517,
+            "scored": true
+          },
+          "2026-08-07": {
+            "labelled": 506,
+            "scheduled": 516,
+            "scored": true
+          },
+          "2026-08-08": {
+            "labelled": 508,
+            "scheduled": 518,
+            "scored": true
+          },
+          "2026-08-09": {
+            "labelled": 480,
+            "scheduled": 514,
+            "scored": true
+          },
+          "2026-08-10": {
+            "labelled": 509,
+            "scheduled": 522,
+            "scored": true
+          },
+          "2026-08-11": {
+            "labelled": 509,
+            "scheduled": 515,
+            "scored": true
+          },
+          "2026-08-12": {
+            "labelled": 514,
+            "scheduled": 516,
+            "scored": true
+          },
+          "2026-08-13": {
+            "labelled": 515,
+            "scheduled": 518,
+            "scored": true
+          },
+          "2026-08-14": {
+            "labelled": 511,
+            "scheduled": 520,
+            "scored": true
+          },
+          "2026-08-15": {
+            "labelled": 510,
+            "scheduled": 517,
+            "scored": true
+          },
+          "2026-08-16": {
+            "labelled": 508,
+            "scheduled": 517,
+            "scored": true
+          },
+          "2026-08-17": {
+            "labelled": 515,
+            "scheduled": 519,
+            "scored": true
+          },
+          "2026-08-18": {
+            "labelled": 509,
+            "scheduled": 515,
+            "scored": true
+          },
+          "2026-08-19": {
+            "labelled": 511,
+            "scheduled": 517,
+            "scored": true
+          },
+          "2026-08-20": {
+            "labelled": 506,
+            "scheduled": 515,
+            "scored": true
+          },
+          "2026-08-21": {
+            "labelled": 499,
+            "scheduled": 513,
+            "scored": true
+          },
+          "2026-08-22": {
+            "labelled": 507,
+            "scheduled": 517,
+            "scored": true
+          },
+          "2026-08-23": {
+            "labelled": 511,
+            "scheduled": 518,
+            "scored": true
+          },
+          "2026-08-24": {
+            "labelled": 513,
+            "scheduled": 520,
+            "scored": true
+          },
+          "2026-08-25": {
+            "labelled": 510,
+            "scheduled": 516,
+            "scored": true
+          },
+          "2026-08-26": {
+            "labelled": 508,
+            "scheduled": 515,
+            "scored": true
+          },
+          "2026-08-27": {
+            "labelled": 504,
+            "scheduled": 514,
+            "scored": true
+          },
+          "2026-08-28": {
+            "labelled": 509,
+            "scheduled": 518,
+            "scored": true
+          },
+          "2026-08-29": {
+            "labelled": 508,
+            "scheduled": 518,
+            "scored": true
+          },
+          "2026-08-30": {
+            "labelled": 508,
+            "scheduled": 516,
+            "scored": true
+          },
+          "2026-08-31": {
+            "labelled": 502,
+            "scheduled": 509,
+            "scored": true
+          },
+          "2026-09-01": {
+            "labelled": 482,
+            "scheduled": 488,
+            "scored": true
+          },
+          "2026-09-02": {
+            "labelled": 490,
+            "scheduled": 495,
+            "scored": true
+          },
+          "2026-09-03": {
+            "labelled": 485,
+            "scheduled": 492,
+            "scored": true
+          },
+          "2026-09-04": {
+            "labelled": 496,
+            "scheduled": 509,
+            "scored": true
+          },
+          "2026-09-05": {
+            "labelled": 490,
+            "scheduled": 495,
+            "scored": true
+          },
+          "2026-09-06": {
+            "labelled": 497,
+            "scheduled": 504,
+            "scored": true
+          },
+          "2026-09-07": {
+            "labelled": 489,
+            "scheduled": 494,
+            "scored": true
+          },
+          "2026-09-08": {
+            "labelled": 473,
+            "scheduled": 478,
+            "scored": true
+          },
+          "2026-09-09": {
+            "labelled": 479,
+            "scheduled": 486,
+            "scored": true
+          },
+          "2026-09-10": {
+            "labelled": 473,
+            "scheduled": 482,
+            "scored": true
+          },
+          "2026-09-11": {
+            "labelled": 496,
+            "scheduled": 500,
+            "scored": true
+          },
+          "2026-09-12": {
+            "labelled": 482,
+            "scheduled": 485,
+            "scored": true
+          },
+          "2026-09-13": {
+            "labelled": 491,
+            "scheduled": 494,
+            "scored": true
+          },
+          "2026-09-14": {
+            "labelled": 498,
+            "scheduled": 503,
+            "scored": true
+          },
+          "2026-09-15": {
+            "labelled": 484,
+            "scheduled": 488,
+            "scored": true
+          },
+          "2026-09-16": {
+            "labelled": 494,
+            "scheduled": 498,
+            "scored": true
+          },
+          "2026-09-17": {
+            "labelled": 484,
+            "scheduled": 491,
+            "scored": true
+          },
+          "2026-09-18": {
+            "labelled": 502,
+            "scheduled": 509,
+            "scored": true
+          },
+          "2026-09-19": {
+            "labelled": 491,
+            "scheduled": 496,
+            "scored": true
+          },
+          "2026-09-20": {
+            "labelled": 499,
+            "scheduled": 504,
+            "scored": true
+          },
+          "2026-09-21": {
+            "labelled": 510,
+            "scheduled": 515,
+            "scored": true
+          },
+          "2026-09-22": {
+            "labelled": 486,
+            "scheduled": 505,
+            "scored": true
+          },
+          "2026-09-23": {
+            "labelled": 505,
+            "scheduled": 509,
+            "scored": true
+          },
+          "2026-09-24": {
+            "labelled": 496,
+            "scheduled": 503,
+            "scored": true
+          },
+          "2026-09-25": {
+            "labelled": 503,
+            "scheduled": 510,
+            "scored": true
+          },
+          "2026-09-26": {
+            "labelled": 495,
+            "scheduled": 502,
+            "scored": true
+          },
+          "2026-09-27": {
+            "labelled": 505,
+            "scheduled": 508,
+            "scored": true
+          },
+          "2026-09-28": {
+            "labelled": 510,
+            "scheduled": 514,
+            "scored": true
+          },
+          "2026-09-29": {
+            "labelled": 498,
+            "scheduled": 501,
+            "scored": true
+          },
+          "2026-09-30": {
+            "labelled": 505,
+            "scheduled": 507,
+            "scored": true
+          },
+          "2026-10-01": {
+            "labelled": 497,
+            "scheduled": 499,
+            "scored": true
+          },
+          "2026-10-02": {
+            "labelled": 509,
+            "scheduled": 513,
+            "scored": true
+          },
+          "2026-10-03": {
+            "labelled": 501,
+            "scheduled": 503,
+            "scored": true
+          },
+          "2026-10-04": {
+            "labelled": 507,
+            "scheduled": 511,
+            "scored": true
+          },
+          "2026-10-05": {
+            "labelled": 510,
+            "scheduled": 514,
+            "scored": true
+          },
+          "2026-10-06": {
+            "labelled": 498,
+            "scheduled": 502,
+            "scored": true
+          },
+          "2026-10-07": {
+            "labelled": 510,
+            "scheduled": 512,
+            "scored": true
+          },
+          "2026-10-08": {
+            "labelled": 499,
+            "scheduled": 501,
+            "scored": true
+          },
+          "2026-10-09": {
+            "labelled": 507,
+            "scheduled": 513,
+            "scored": true
+          },
+          "2026-10-10": {
+            "labelled": 497,
+            "scheduled": 502,
+            "scored": true
+          },
+          "2026-10-11": {
+            "labelled": 507,
+            "scheduled": 511,
+            "scored": true
+          },
+          "2026-10-12": {
+            "labelled": 508,
+            "scheduled": 514,
+            "scored": true
+          },
+          "2026-10-13": {
+            "labelled": 497,
+            "scheduled": 503,
+            "scored": true
+          },
+          "2026-10-14": {
+            "labelled": 504,
+            "scheduled": 510,
+            "scored": true
+          },
+          "2026-10-15": {
+            "labelled": 497,
+            "scheduled": 499,
+            "scored": true
+          },
+          "2026-10-16": {
+            "labelled": 499,
+            "scheduled": 507,
+            "scored": true
+          },
+          "2026-10-17": {
+            "labelled": 491,
+            "scheduled": 499,
+            "scored": true
+          },
+          "2026-10-18": {
+            "labelled": 499,
+            "scheduled": 506,
+            "scored": true
+          },
+          "2026-10-19": {
+            "labelled": 505,
+            "scheduled": 513,
+            "scored": true
+          },
+          "2026-10-20": {
+            "labelled": 492,
+            "scheduled": 500,
+            "scored": true
+          },
+          "2026-10-21": {
+            "labelled": 501,
+            "scheduled": 509,
+            "scored": true
+          },
+          "2026-10-22": {
+            "labelled": 493,
+            "scheduled": 499,
+            "scored": true
+          },
+          "2026-10-23": {
+            "labelled": 494,
+            "scheduled": 508,
+            "scored": true
+          },
+          "2026-10-24": {
+            "labelled": 480,
+            "scheduled": 502,
+            "scored": true
+          },
+          "2026-10-25": {
+            "labelled": 472,
+            "scheduled": 480,
+            "scored": true
+          },
+          "2026-10-26": {
+            "labelled": 490,
+            "scheduled": 490,
+            "scored": true
+          },
+          "2026-10-27": {
+            "labelled": 479,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2026-10-28": {
+            "labelled": 485,
+            "scheduled": 485,
+            "scored": true
+          },
+          "2026-10-29": {
+            "labelled": 469,
+            "scheduled": 471,
+            "scored": true
+          },
+          "2026-10-30": {
+            "labelled": 484,
+            "scheduled": 486,
+            "scored": true
+          },
+          "2026-10-31": {
+            "labelled": 478,
+            "scheduled": 480,
+            "scored": true
+          },
+          "2026-11-01": {
+            "labelled": 488,
+            "scheduled": 488,
+            "scored": true
+          },
+          "2026-11-02": {
+            "labelled": 481,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2026-11-03": {
+            "labelled": 472,
+            "scheduled": 472,
+            "scored": true
+          },
+          "2026-11-04": {
+            "labelled": 479,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2026-11-05": {
+            "labelled": 463,
+            "scheduled": 465,
+            "scored": true
+          },
+          "2026-11-06": {
+            "labelled": 479,
+            "scheduled": 483,
+            "scored": true
+          },
+          "2026-11-07": {
+            "labelled": 478,
+            "scheduled": 480,
+            "scored": true
+          },
+          "2026-11-08": {
+            "labelled": 479,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2026-11-09": {
+            "labelled": 483,
+            "scheduled": 485,
+            "scored": true
+          },
+          "2026-11-10": {
+            "labelled": 476,
+            "scheduled": 476,
+            "scored": true
+          },
+          "2026-11-11": {
+            "labelled": 480,
+            "scheduled": 480,
+            "scored": true
+          },
+          "2026-11-12": {
+            "labelled": 468,
+            "scheduled": 468,
+            "scored": true
+          },
+          "2026-11-13": {
+            "labelled": 482,
+            "scheduled": 482,
+            "scored": true
+          },
+          "2026-11-14": {
+            "labelled": 482,
+            "scheduled": 482,
+            "scored": true
+          },
+          "2026-11-15": {
+            "labelled": 479,
+            "scheduled": 479,
+            "scored": true
+          },
+          "2026-11-16": {
+            "labelled": 483,
+            "scheduled": 485,
+            "scored": true
+          },
+          "2026-11-17": {
+            "labelled": 474,
+            "scheduled": 474,
+            "scored": true
+          },
+          "2026-11-18": {
+            "labelled": 476,
+            "scheduled": 481,
+            "scored": true
+          },
+          "2026-11-19": {
+            "labelled": 458,
+            "scheduled": 467,
+            "scored": true
+          },
+          "2026-11-20": {
+            "labelled": 477,
+            "scheduled": 478,
+            "scored": true
+          }
+        },
+        "cancel_alerts_initial": {
+          "주의": {
+            "threshold": 0.1,
+            "flagged": 651,
+            "precision": 0.0138,
+            "recall": 0.0363
+          },
+          "유력": {
+            "threshold": 0.3,
+            "flagged": 5,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "base_rate": {
+          "log_loss": 0.4964,
+          "ap_cancel": 0.0042,
+          "ap_delay": 0.2936,
+          "recall_cancel_top5pct": 0.1132,
+          "cancel_alerts": {
+            "주의": {
+              "threshold": 0.1,
+              "flagged": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "유력": {
+              "threshold": 0.3,
+              "flagged": 0,
+              "precision": null,
+              "recall": 0.0
+            }
+          },
+          "calibration": {
+            "cancel": [
+              {
+                "bin": "0.0-0.1",
+                "n": 100337,
+                "predicted": 0.0057,
+                "actual": 0.0025
+              }
+            ],
+            "delay": [
+              {
+                "bin": "0.0-0.1",
+                "n": 11816,
+                "predicted": 0.0685,
+                "actual": 0.0688
+              },
+              {
+                "bin": "0.1-0.2",
+                "n": 31544,
+                "predicted": 0.1499,
+                "actual": 0.1402
+              },
+              {
+                "bin": "0.2-0.3",
+                "n": 29364,
+                "predicted": 0.2449,
+                "actual": 0.2026
+              },
+              {
+                "bin": "0.3-0.4",
+                "n": 20808,
+                "predicted": 0.3477,
+                "actual": 0.2859
+              },
+              {
+                "bin": "0.4-0.5",
+                "n": 5614,
+                "predicted": 0.4403,
+                "actual": 0.3712
+              },
+              {
+                "bin": "0.5-0.6",
+                "n": 687,
+                "predicted": 0.5383,
+                "actual": 0.3333
+              },
+              {
+                "bin": "0.6-0.7",
+                "n": 418,
+                "predicted": 0.6208,
+                "actual": 0.3684
+              },
+              {
+                "bin": "0.7-0.8",
+                "n": 86,
+                "predicted": 0.7035,
+                "actual": 0.3488
+              }
+            ]
+          },
+          "day_cancel": {
+            "mae_expected": 3.078,
+            "r_expected": 0.0647,
+            "r_head_c": null,
+            "largest": [
+              {
+                "date": "2026-07-12",
+                "actual": 111,
+                "expected": 4.1,
+                "head_c": null
+              },
+              {
+                "date": "2026-10-18",
+                "actual": 18,
+                "expected": 0.9,
+                "head_c": null
+              },
+              {
+                "date": "2026-07-11",
+                "actual": 13,
+                "expected": 4.0,
+                "head_c": null
+              },
+              {
+                "date": "2026-07-13",
+                "actual": 7,
+                "expected": 4.1,
+                "head_c": null
+              },
+              {
+                "date": "2026-11-19",
+                "actual": 6,
+                "expected": 3.2,
+                "head_c": null
+              }
+            ]
+          },
+          "ci95": {
+            "log_loss": [
+              0.4753,
+              0.5229
+            ],
+            "ap_cancel": [
+              0.0021,
+              0.0079
+            ],
+            "ap_delay": [
+              0.2707,
+              0.3188
+            ]
+          },
+          "flights": 100337,
+          "days": 208
+        },
+        "delay_minutes": {
+          "model": {
+            "flights": 99748,
+            "mae": 7.9,
+            "median_ae": 3.06,
+            "mae_delayed": 25.8,
+            "mae_on_time": 3.59,
+            "mae_log1p": 0.9328,
+            "spearman": 0.5123,
+            "mean_pred": 5.11,
+            "mean_actual": 9.41
+          },
+          "base_rate": {
+            "flights": 99748,
+            "mae": 8.77,
+            "median_ae": 3.93,
+            "mae_delayed": 29.64,
+            "mae_on_time": 3.75,
+            "mae_log1p": 1.1391,
+            "spearman": 0.2914,
+            "mean_pred": 4.44,
+            "mean_actual": 9.41
+          }
+        }
+      }
+    }
+  }
+}
