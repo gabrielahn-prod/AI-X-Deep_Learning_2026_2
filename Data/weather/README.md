@@ -10,8 +10,8 @@
 - **출처:** 기상청 기상자료개방포털 공항기상관측(AMOS) 시간자료(제주 182), 한국공항공사 일별 여객 실적(공공데이터포털), 한국공항공사 시간대별 예상 탑승객 API(15167062), 국토교통부 e-AIP RKPC AD 2.12(활주로 진방위)
 - **기상 원본:** AMOS CSV 7개(보충분 포함) → 33,600시간 중 33,578시간 관측 (99.93%), 결측 22시간
 - **메인 CSV:** 기상 피처 33,600행 × 38열 (시간축 키 `dt` + 피처 37개) / 공항 운영 피처 33,600행 × 13열 (날짜 × 시, 국내선)
-- **EDA:** 그래프 10개(기상 7·공항 운영 3), 집계 CSV 8개, 재실행 코드는 Code/EDA/weather/에서 관리
-- **상태:** 항공운항 데이터와 결합 완료 (결합본·통합 EDA는 Data/Combined/)
+- **EDA:** 그래프 10개(기상 7·공항 운영 3), 집계 CSV 8개, 재실행 코드는 EDA/weather/에서 관리
+- **상태:** 항공운항 데이터와 결합 완료 (결합본은 Data/Combined/, 통합 EDA는 results/EDA/Combined/)
 
 ## 주요 파일 및 사용 단위
 
@@ -21,7 +21,7 @@
 | 01_기상공항피처/02_제주공항_공항운영피처_국내선_시간별.csv | 메인. 날짜 × 시(0~23) 1행. 예상 탑승객(명/시간·명/일), 전날 실제 여객 lag 피처 |
 | forecast_features.csv.gz | 05:30 KST 기상 **예보** 피처. 항공편 1행(679,007행), `Data/flight/dataset.csv`와 `id`로 결합. 변수 설명은 [forecast_features_README.md](forecast_features_README.md) |
 | 02_품질검증/ | 검증요약(04), AMOS 결측구간 목록(05) |
-| 03_EDA_최신/ | README, figures/(10개), results/(집계 CSV 8개 + 실행결과 요약) |
+| [results/EDA/weather](../../results/EDA/weather/README.md) | README, figures/(10개), results/(집계 CSV 8개 + 실행결과 요약) |
 | 04_변수설명_노션/03_기상공항_변수설명.csv | 기상·공항·결합본 변수 정의, 권장 사용 구분, 주의사항 |
 | 04_변수설명_노션/ | [README.md](04_변수설명_노션/README.md): 변수 설명·노션·그래프 대응·공유 기록 통합 |
 | 05_AMOS원본/ | 기상청 AMOS 시간자료 원본 CSV 7개 (cp949) |
@@ -40,7 +40,7 @@ AMOS 연도별 CSV 병합 → 중복 시각 제거(2024-12-31 보충 파일 2개
 
 ## 코드와 실행
 
-설치·전처리·98열 결합·기상 및 통합 EDA 명령은 [Code/EDA/weather/README.md](../../Code/EDA/weather/README.md)에 정리했습니다.
+설치·전처리·98열 결합·기상 및 통합 EDA 명령은 [EDA/weather/README.md](../../EDA/weather/README.md)에 정리했습니다.
 
 ## 모델링 및 결합 전 필독 주의사항
 

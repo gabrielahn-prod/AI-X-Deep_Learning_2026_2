@@ -1,0 +1,66 @@
+{
+  "rule": "Lowest daily delay MAE on the last validation window, with higher flight AP as tiebreaker",
+  "dates": [
+    "2026-03-14",
+    "2026-04-25"
+  ],
+  "validation": [
+    {
+      "model": "airline",
+      "days": 43,
+      "flights": 9974,
+      "daily_delay_mae_pp": 4.305502864267358,
+      "flight_delay_ap": 0.5340078555878585,
+      "actual_delay_pct": 22.568678564267096,
+      "predicted_delay_pct": 21.47303026422699,
+      "delay_tree_cap": 1200,
+      "delay_best_trees": 566
+    },
+    {
+      "model": "trends",
+      "days": 43,
+      "flights": 9974,
+      "daily_delay_mae_pp": 4.334159695393256,
+      "flight_delay_ap": 0.5324032084982525,
+      "actual_delay_pct": 22.568678564267096,
+      "predicted_delay_pct": 21.293321215838173,
+      "delay_tree_cap": 1200,
+      "delay_best_trees": 451
+    },
+    {
+      "model": "trends_airline",
+      "days": 43,
+      "flights": 9974,
+      "daily_delay_mae_pp": 4.484329243413742,
+      "flight_delay_ap": 0.536590273918516,
+      "actual_delay_pct": 22.568678564267096,
+      "predicted_delay_pct": 21.17584590359936,
+      "delay_tree_cap": 1200,
+      "delay_best_trees": 569
+    },
+    {
+      "model": "rounds_1200",
+      "days": 43,
+      "flights": 9974,
+      "daily_delay_mae_pp": 4.618159445335947,
+      "flight_delay_ap": 0.530935101877852,
+      "actual_delay_pct": 22.568678564267096,
+      "predicted_delay_pct": 21.229196226829757,
+      "delay_tree_cap": 1200,
+      "delay_best_trees": 743
+    },
+    {
+      "model": "recent_ops_20261204_003234",
+      "days": 43,
+      "flights": 9974,
+      "daily_delay_mae_pp": 4.680213107880477,
+      "flight_delay_ap": 0.5298994961030311,
+      "actual_delay_pct": 22.568678564267096,
+      "predicted_delay_pct": 20.896740609152797,
+      "delay_tree_cap": 400,
+      "delay_best_trees": 400
+    }
+  ],
+  "winner": "airline",
+  "artifact_dir": "/Users/ahngab/Desktop/AI-X-Deep_Learning_2026_2/Data/model/results/XGBoost/departure_t60/tuning/airline"
+}

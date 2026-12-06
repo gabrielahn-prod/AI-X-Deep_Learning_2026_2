@@ -1,57 +1,77 @@
-# 제주국제공항 결항 및 지연시간 예측
+# 제주국제공항 결항·지연 예측
 
-2023년 1월~2026년 10월 제주공항 출발 여객편을 대상으로 결항·지연 여부와 지연시간을 예측하는 프로젝트입니다. 예측 기준은 예정 출발 1시간 전(KST)입니다.
+제주공항 항공편의 결항 확률, 지연 확률, 예상 지연시간을 예측합니다. 05:30 KST에 당일 운항을 예측하는 Transformer와 예정 출발 60분 전의 최근 운항 정보를 반영하는 XGBoost·Transformer를 제공합니다.
 
-## 먼저 볼 곳
-
-| 목적 | 위치 |
-| --- | --- |
-| 데이터 선택·준비 | [Data/README.md](Data/README.md) |
-| 최종 모델링용 데이터·주의사항 | [Data/Combined/README.md](Data/Combined/README.md) — 332,506행 × 132열 |
-| 분석 코드·실행 순서 | [Code/EDA/README.md](Code/EDA/README.md) |
-| Combined 코드 역할·중복 점검 | [Code/EDA/Combined/README.md](Code/EDA/Combined/README.md) |
-| 모델링 담당·진행 상태 | [Code/model/README.md](Code/model/README.md) |
-| 최종 XGBoost 모델·실행 | [Code/model/XGBoost/README.md](Code/model/XGBoost/README.md), [선택된 가중치·평가](Data/model/best/XGBoost/README.md) |
-| 05:30 Transformer 모델·입력 | [Code/model/transformer/README.md](Code/model/transformer/README.md), [Data/model/README.md](Data/model/README.md) |
-
-## 폴더 구조와 정리 기준
+## 폴더 안내
 
 ```text
-Code/
-  EDA/
-    flight/          # 항공운항 EDA 코드·의존성
-    weather/         # 기상 전처리·결합·공통 EDA 코드·의존성
-    Combined/        # 최종 132열 생성·검사·파생 EDA 코드·의존성
-  model/             # 모델 학습·평가
-    transformer/     # 05:30 Transformer 하루 인코더 코드·설계서
-    XGBoost/         # 출발 T-60 최종 모델 학습·추론·입력 생성 코드
-Data/
-  flight/            # 항공운항 원본·피처·검증·EDA 결과
-  weather/           # 기상·공항 운영 원본·피처·검증·EDA 결과
-  Combined/          # 최종 결합 CSV·변수사전·EDA 결과
-  model/             # 05:30 Transformer 입력 벡터
-    best/XGBoost/    # 검증에서 선택한 한 세트의 가중치·설정·평가 (Git 포함)
-    results/XGBoost/ # 전체 실험·예측 결과 (로컬 보존, Git 제외)
+EDA/                        # 최종 전처리·결합·EDA·결과 시각화 코드
+  flight/                   # 항공운항 분석
+  weather/                  # 기상 전처리·공항 운영·통합 분석
+  Combined/                 # 최종 132열 생성·검사·파생변수 분석
+  model_results/            # 최종 모델 비교 그래프 생성
+model/                      # 최종 학습·추론 코드와 검증 테스트
+  XGBoost/
+    best/                   # 선택된 모델 한 세트·설정·평가·해시
+  transformer/              # 05:30·T-60 모델과 공통 인코더·설계서
+  probability_metrics.py    # 두 모델이 공유하는 평가 함수
+results/                    # 그래프·집계표·평가·예측 결과
+  EDA/                      # flight·weather·Combined 분석 결과
+  XGBoost/                  # 최종 lag0·lag10 예측, 검증·선택 근거
+  Transformer/              # 보고서에 사용한 평가·예측·T-60 체크포인트
+  comparison/               # 최종 비교 그래프 3개
+  runs/                     # 새 학습·추론 출력 (생성 시 추가, Git 제외)
+Data/                       # 원본·전처리·모델 입력·변수 설명
+  flight/
+  weather/
+  Combined/
+  model/                    # 공통 입력과 최종 T-60 입력
+  final_mining/             # 기존 운항·기상 분리 데이터
 ```
 
-- **데이터·그래프·집계 결과는 `Data/`, 실행 코드·의존성은 `Code/`에 둡니다.**
-- 데이터 출처·범위·변수·해석은 해당 `Data/.../README.md`, 실행 방법은 해당 `Code/.../README.md`에 정리합니다.
-- 흩어져 있던 노션·공유·수정 기록은 각 설명 폴더의 `README.md`에 접힌 상세 기록으로 통합했습니다. 이전 경로가 적힌 기록은 이력 보존용입니다.
-- 원본·전처리 CSV는 로컬에 보관하며 Git 추적에서 제외합니다. 새로 복제한 환경의 데이터 준비는 [데이터 안내](Data/README.md)를 확인하세요.
-- XGBoost는 `Data/model/best/XGBoost/`에 명시한 최종 모델 파일만 Git에 포함합니다. 이전 비교·튜닝 스크립트는 `.local/experiments/XGBoost/`에 로컬 보존합니다.
+## 바로 보기
 
-## 프로젝트 목표와 계획
+| 목적 | 안내 |
+| --- | --- |
+| 데이터 선택·준비 | [Data/README.md](Data/README.md) |
+| 전처리·EDA 실행 | [EDA/README.md](EDA/README.md) |
+| 모델 구성 | [model/README.md](model/README.md) |
+| 최종 XGBoost 실행 | [model/XGBoost/README.md](model/XGBoost/README.md) |
+| 선택된 가중치·성능 | [model/XGBoost/best/README.md](model/XGBoost/best/README.md) |
+| Transformer 실행 | [model/transformer/README.md](model/transformer/README.md) |
+| 결과·비교 그래프 | [results/README.md](results/README.md) |
 
-기상 조건, 최근 도착편 지연, 공항 스케줄·혼잡도 등과 결항·지연의 관계를 분석하고, 기준 모델과 후보 모델을 비교·튜닝합니다. 실제 연결 항공기 식별과 탑승 수속 지연 정보는 현재 확보하지 못했습니다.
+## 실행
 
-| 단계 | 담당 | 목표일 |
-| --- | --- | --- |
-| 데이터 수집·전처리·EDA | 김서현, 장진영 | 2026.11.19 |
-| 모델링·튜닝 | 안태영, 정민엽 | 2026.11.26 |
-| 개인별 수행 내용 노션 정리 | 전원 | 2026.11.30 |
+명령은 저장소 최상위에서 실행합니다. Python 3.11~3.13을 사용하며 필요한 작업의 패키지를 설치합니다.
 
-2026.11.10 회의 참석자: 김서현, 안태영, 장진영, 정민엽. 당시 다음 회의 예정일은 2026.11.17 22:00이었습니다. 위 일정은 계획이며 완료 여부를 뜻하지 않습니다.
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r model/XGBoost/requirements.txt
+.venv/bin/python -m pip install -r model/transformer/requirements.txt
 
-각자 작업 브랜치에서 담당 도메인의 코드·데이터·README를 함께 관리합니다. 공통 파일과 데이터 결합 변경은 담당자끼리 공유합니다.
+# 최종 결합 데이터 구조 검사
+.venv/bin/python EDA/Combined/check_final_csv.py
 
-회의에 언급된 `flight-delay-reading-notes.html`은 현재 저장소에 없습니다.
+# 최종 XGBoost: 보관된 T-60 입력으로 재예측
+.venv/bin/python model/XGBoost/XGBoost.py --mode predict \
+  --artifact-dir model/XGBoost/best \
+  --flights Data/model/departure_t60/lag0/flights.csv.gz \
+  --inputs Data/model/departure_t60/lag0/inputs.csv.gz \
+  --run-name best_t60_inference
+```
+
+입력 CSV는 로컬 자료이므로 Git 복제만으로 준비되지 않습니다. 입력이 없을 때의 생성 방법은 각 모델 README를 확인하세요. 새 실행은 `results/runs/`에 저장하고 기존 결과와 다른 이름을 사용합니다.
+
+## 데이터와 평가 기준
+
+- **EDA 데이터:** 2023-01-01~2026-10-31 출발 여객편 332,506행 × 132열. [변수·주의사항](Data/Combined/README.md)
+- **모델 공통 데이터:** 2023-01-01~2026-11-20 출도착 679,007편의 시간표와 입력 벡터. EDA 데이터와 기간·대상이 다릅니다. [입력 안내](Data/model/README.md)
+- **최종 XGBoost:** 검증 구간 일별 지연율 MAE로 선택한 `airline_with_backlog`. 보고 지연 0분 조건의 최종 평가에서 지연 AP 0.562163, 일별 지연율 MAE 3.9269%p입니다.
+- **T-60 공통 평가 기간:** 2026-04-26~2026-11-20. 예측 시점·채점 대상이 다른 결과는 직접 순위를 매기지 않습니다. 과거 확정 시간표와 가정한 보고 지연으로 재구성한 평가입니다.
+
+## 정리 기준
+
+2026-12-06 기준으로 실행 코드, 결과, 입력 데이터를 분리했습니다. 최종 코드가 사용하는 공통 모듈·검증 테스트·전처리 코드는 유지합니다. 이전 XGBoost 실험 스크립트, 중복 모델과 임시 검증 산출물은 작업 폴더에서 제거했고, 최종 선택 근거와 보고서 비교 결과는 남겼습니다. Transformer의 과거 비교 지표는 `results/Transformer/`에 보관합니다.
+
+원본·전처리 입력, 최종 가중치와 보존한 결과 파일의 내용은 변경하지 않았습니다. 평가 JSON·모델 manifest 내부의 과거 경로는 생성 당시 기록입니다. `.git/`와 `.venv/`는 버전 관리·실행을 위한 숨김 폴더입니다.

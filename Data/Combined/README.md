@@ -8,7 +8,7 @@
 - **출처:** 항공정보포털 운항실적, 한국공항공사 국내선 스케줄 API, 팀 수집 제주공항 AMOS·공항 운영 자료, 국토교통부 e-AIP(활주로 방위각)
 - **메인 CSV:** 제주공항 출발 여객편 **332,506건 × 132열** (국내선 301,109 / 국제선 31,397)
 - **변수:** 기존 통합 98열 + 신규 물리·통계·시계열 **34열**. 신규 변수는 **메인 CSV에 이미 포함**되어 있어 별도 병합 불필요
-- **EDA:** 그래프 **21개** (통합 분석 9·신규 파생 2·기상/공항 참고 10), 집계표 3개, 관련 코드는 Code/EDA/Combined/ 및 Code/EDA/weather/에서 관리
+- **EDA:** 그래프 **21개** (통합 분석 9·신규 파생 2·기상/공항 참고 10), 집계표 3개, 관련 코드는 EDA/Combined/ 및 EDA/weather/에서 관리
 - **단위:** 항공편 1행, 기상 시간별 관측을 편별 결합, 예측 기준 **예정 출발 1시간 전(KST)**
 - **상태:** 결합·파생변수·EDA 오류 수정 완료. 외부 공개시각 및 공식 지연 판정 등은 추가 검증 필요
 
@@ -17,10 +17,10 @@
 | 위치 | 주요 내용 |
 |---|---|
 | `Data/제주공항_최종결합_132열.csv` | **메인**. 항공편별 운항·기상·공항 혼잡·과거 지연·결항·정답·34개 신규 피처 |
-| `figures/` | 그래프 21개 (통합 9·신규 2·기상/공항 참고 10) |
-| `results/` | 최종 EDA 집계 CSV 3개 |
-| [Code/EDA/Combined/](../../Code/EDA/Combined/README.md) | 파생변수 생성·추가 EDA·최종 CSV 검사 |
-| [Code/EDA/weather/](../../Code/EDA/weather/README.md) | 기상 전처리·98열 결합·기상 및 통합 EDA |
+| `results/EDA/Combined/figures/` | 그래프 21개 (통합 9·신규 2·기상/공항 참고 10) |
+| `results/EDA/Combined/results/` | 최종 EDA 집계 CSV 3개 |
+| [EDA/Combined/](../../EDA/Combined/README.md) | 파생변수 생성·추가 EDA·최종 CSV 검사 |
+| [EDA/weather/](../../EDA/weather/README.md) | 기상 전처리·98열 결합·기상 및 통합 EDA |
 | `docs/최종132열_변수사전.csv` | 132개 변수 의미·단위·사용상 주의 |
 | `docs/물리통계시계열_신규34개변수.csv` | 신규 34개 파생 피처만 별도 정리한 설명표 (**데이터 중복본 아님**) |
 | [docs/README.md](docs/README.md) | 수집·결합·파생·검증 상세 기록 |
@@ -35,7 +35,7 @@
 
 ## 코드와 재현
 
-[Combined 코드 README](../../Code/EDA/Combined/README.md)에 CSV 검사·추가 EDA·132열 재생성 명령이 있습니다. 통합 그래프는 [공통 weather EDA](../../Code/EDA/weather/README.md)로 재현합니다. CSV 집계는 `results/`, PNG는 `figures/`에 저장합니다. 공통 코드는 기상 집계 8개도 함께 출력하므로 재실행 후 결과 파일 수가 늘어날 수 있습니다.
+[Combined 코드 README](../../EDA/Combined/README.md)에 CSV 검사·추가 EDA·132열 재생성 명령이 있습니다. 통합 그래프는 [공통 weather EDA](../../EDA/weather/README.md)로 재현합니다. CSV 집계는 `results/EDA/Combined/results/`, PNG는 `results/EDA/Combined/figures/`에 저장합니다. 공통 코드는 기상 집계 8개도 함께 출력하므로 재실행 후 결과 파일 수가 늘어날 수 있습니다.
 
 98열 중간본은 재현 과정에서 생성합니다. 최종 CSV가 있으면 재생성 없이 사용 가능합니다.
 

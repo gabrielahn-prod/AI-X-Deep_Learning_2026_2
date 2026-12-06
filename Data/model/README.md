@@ -1,8 +1,10 @@
 # 05:30 Transformer 입력 벡터 (`dl_inputs.csv.gz`)
 
-선택된 출발 T-60 XGBoost 가중치·설정·평가는 [best/XGBoost/README.md](best/XGBoost/README.md)에 있습니다. 이 입력을 공통 피처로 사용하고, [입력 생성 코드](../../Code/model/XGBoost/README.md)로 최근 운항 정보를 추가합니다. 전체 실험 결과인 `results/XGBoost/`는 로컬에 보존하며 Git에서 제외합니다.
+선택된 출발 T-60 XGBoost 가중치·설정·평가는 [최종 XGBoost 모델](../../model/XGBoost/best/README.md)에 있습니다. 이 입력을 공통 피처로 사용하고, [입력 생성 코드](../../model/XGBoost/README.md)로 최근 운항 정보를 추가합니다. 최종 예측·검증·비교 요약은 [results/XGBoost](../../results/XGBoost/README.md)에 있습니다.
 
-[Transformer 하루 인코더](../../Code/model/transformer/README.md)가 읽는 항공편별 입력입니다. 운항일 당일 **05:30 KST**에 알 수 있는 정보만 씁니다.
+최종 XGBoost 재예측용 입력은 `Data/model/departure_t60/lag0/`와 `lag10/`에 보관합니다. 각 폴더의 `flights.csv.gz`, `inputs.csv.gz`, `data_audit.json`이 한 묶음이며, 보고 지연 가정은 각각 0분과 10분입니다. 이 파일들은 로컬 자료입니다.
+
+[Transformer 하루 인코더](../../model/transformer/README.md)가 읽는 항공편별 입력입니다. 운항일 당일 **05:30 KST**에 알 수 있는 정보만 씁니다.
 
 ## 파일 요약
 
@@ -13,7 +15,7 @@
 - **생성일:** 2026-12-02
 - **sha256:** `bc2219440ccde316d35005e3f7cff2693ca2885eb769388c78dcecbd9b73c023`
 
-값은 log1p와 표준화를 적용하기 전의 값입니다. 이 두 변환은 학습 기간마다 기준이 달라서 모델이 학습 기간 자료로 계산합니다. 요일, 강수형태, 하늘상태 one-hot과 sin/cos, 강수확률 ÷ 100은 이 파일에 이미 적용되어 있습니다. 열의 정의와 예시 값은 [설계서](<../../Code/model/transformer/제주공항 0530 딥러닝 아키텍처 상세 설계도 (인코더·FFN 보강판, 논문 문체).html>) 4.3절과 4.4절에 있습니다.
+값은 log1p와 표준화를 적용하기 전의 값입니다. 이 두 변환은 학습 기간마다 기준이 달라서 모델이 학습 기간 자료로 계산합니다. 요일, 강수형태, 하늘상태 one-hot과 sin/cos, 강수확률 ÷ 100은 이 파일에 이미 적용되어 있습니다. 열의 정의와 예시 값은 [설계서](<../../model/transformer/제주공항 0530 딥러닝 아키텍처 상세 설계도 (인코더·FFN 보강판, 논문 문체).html>) 4.3절과 4.4절에 있습니다.
 
 ## 열 묶음
 

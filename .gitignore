@@ -1,7 +1,5 @@
-# Local source archives
+# Local archives and input data
 *.[zZ][iI][pP]
-
-# Raw, processed, and tabular result data
 *.csv
 *.tsv
 *.xls
@@ -13,15 +11,18 @@
 *.npy
 *.npz
 /Data/**/*.json
+/Data/model/departure_t60/
+/results/XGBoost/**/*.csv.gz
 
-# Variable dictionaries are documentation
+# Variable dictionaries and published EDA tables
 !/Data/Combined/docs/최종132열_변수사전.csv
 !/Data/Combined/docs/물리통계시계열_신규34개변수.csv
 !/Data/flight/04_변수설명_노션/참고_국내선46열_변수설명.csv
 !/Data/flight/04_변수설명_노션/통합48개변수_설명.csv
 !/Data/weather/04_변수설명_노션/03_기상공항_변수설명.csv
+!/results/EDA/**/*.csv
 
-# Local environment and generated caches
+# Local environments and caches
 .DS_Store
 __MACOSX/
 __pycache__/
@@ -31,27 +32,18 @@ venv/
 .env
 .env.*
 
-# Generated model checkpoints, predictions and evaluation reports
-/Data/model/results/XGBoost/
-/Data/model/results/Transformer/
-
-# Local experiment scripts and notes retained during model cleanup
-/.local/experiments/
-
-# Publish only the reviewed best-model bundle (including its JSON metadata).
-# Other checkpoints and newly generated files remain local.
+# New runs stay local; curated report results live outside this folder.
+/results/runs/
 *.ubj
-/Data/model/best/*
-!/Data/model/best/XGBoost/
-/Data/model/best/XGBoost/*
-!/Data/model/best/XGBoost/README.md
-!/Data/model/best/XGBoost/artifact.json
-!/Data/model/best/XGBoost/cancel.ubj
-!/Data/model/best/XGBoost/delay.ubj
-!/Data/model/best/XGBoost/minutes.ubj
-!/Data/model/best/XGBoost/training_results.json
-!/Data/model/best/XGBoost/selection.json
-!/Data/model/best/XGBoost/evaluation_lag0.json
-!/Data/model/best/XGBoost/evaluation_lag10.json
-!/Data/model/best/XGBoost/data_audit.json
-!/Data/model/best/XGBoost/manifest.json
+/model/XGBoost/best/*
+!/model/XGBoost/best/README.md
+!/model/XGBoost/best/artifact.json
+!/model/XGBoost/best/cancel.ubj
+!/model/XGBoost/best/delay.ubj
+!/model/XGBoost/best/minutes.ubj
+!/model/XGBoost/best/training_results.json
+!/model/XGBoost/best/selection.json
+!/model/XGBoost/best/evaluation_lag0.json
+!/model/XGBoost/best/evaluation_lag10.json
+!/model/XGBoost/best/data_audit.json
+!/model/XGBoost/best/manifest.json

@@ -1,0 +1,194 @@
+{
+  "selection": {
+    "rule": "Lowest daily delay MAE on the last validation window, with higher flight AP as tiebreaker",
+    "dates": [
+      "2026-03-14",
+      "2026-04-25"
+    ],
+    "validation": [
+      {
+        "model": "airline",
+        "days": 43,
+        "flights": 9974,
+        "daily_delay_mae_pp": 4.305502864267358,
+        "flight_delay_ap": 0.5340078555878585,
+        "actual_delay_pct": 22.568678564267096,
+        "predicted_delay_pct": 21.47303026422699,
+        "delay_tree_cap": 1200,
+        "delay_best_trees": 566
+      },
+      {
+        "model": "trends",
+        "days": 43,
+        "flights": 9974,
+        "daily_delay_mae_pp": 4.334159695393256,
+        "flight_delay_ap": 0.5324032084982525,
+        "actual_delay_pct": 22.568678564267096,
+        "predicted_delay_pct": 21.293321215838173,
+        "delay_tree_cap": 1200,
+        "delay_best_trees": 451
+      },
+      {
+        "model": "trends_airline",
+        "days": 43,
+        "flights": 9974,
+        "daily_delay_mae_pp": 4.484329243413742,
+        "flight_delay_ap": 0.536590273918516,
+        "actual_delay_pct": 22.568678564267096,
+        "predicted_delay_pct": 21.17584590359936,
+        "delay_tree_cap": 1200,
+        "delay_best_trees": 569
+      },
+      {
+        "model": "rounds_1200",
+        "days": 43,
+        "flights": 9974,
+        "daily_delay_mae_pp": 4.618159445335947,
+        "flight_delay_ap": 0.530935101877852,
+        "actual_delay_pct": 22.568678564267096,
+        "predicted_delay_pct": 21.229196226829757,
+        "delay_tree_cap": 1200,
+        "delay_best_trees": 743
+      },
+      {
+        "model": "recent_ops_20261204_003234",
+        "days": 43,
+        "flights": 9974,
+        "daily_delay_mae_pp": 4.680213107880477,
+        "flight_delay_ap": 0.5298994961030311,
+        "actual_delay_pct": 22.568678564267096,
+        "predicted_delay_pct": 20.896740609152797,
+        "delay_tree_cap": 400,
+        "delay_best_trees": 400
+      }
+    ],
+    "winner": "airline",
+    "artifact_dir": "/Users/ahngab/Desktop/AI-X-Deep_Learning_2026_2/Data/model/results/XGBoost/departure_t60/tuning/airline"
+  },
+  "holdout_dates": [
+    "2026-04-26",
+    "2026-11-20"
+  ],
+  "holdout_results": {
+    "no_recent_ops": {
+      "days": 209,
+      "flights": 50305,
+      "daily_delay_mae_pp": 7.162094670589441,
+      "flight_delay_ap": 0.49898028160028485,
+      "actual_delay_pct": 21.98986184275917,
+      "predicted_delay_pct": 19.63444886403141,
+      "cancellation_ap": 0.00975323622668697,
+      "delay_minutes_mae_on_delayed_flights": 20.434798454539354,
+      "prediction_file": "/Users/ahngab/Desktop/AI-X-Deep_Learning_2026_2/Data/model/results/XGBoost/departure_t60/morning_only/test_predictions.csv.gz"
+    },
+    "prior_t60": {
+      "days": 209,
+      "flights": 50305,
+      "daily_delay_mae_pp": 4.0174497540945895,
+      "flight_delay_ap": 0.5588951717140158,
+      "actual_delay_pct": 21.98986184275917,
+      "predicted_delay_pct": 21.048727699313588,
+      "cancellation_ap": 0.1448022896259672,
+      "delay_minutes_mae_on_delayed_flights": 19.069763623260343,
+      "prediction_file": "/Users/ahngab/Desktop/AI-X-Deep_Learning_2026_2/Data/model/results/XGBoost/departure_t60/recent_ops_20261204_003234/test_predictions.csv.gz"
+    },
+    "tuned_lag0": {
+      "days": 209,
+      "flights": 50305,
+      "daily_delay_mae_pp": 3.9464546230131514,
+      "flight_delay_ap": 0.561447590948403,
+      "actual_delay_pct": 21.98986184275917,
+      "predicted_delay_pct": 21.46451985798827,
+      "cancellation_ap": 0.14493223513460918,
+      "delay_minutes_mae_on_delayed_flights": 19.091290479708462,
+      "prediction_file": "/Users/ahngab/Desktop/AI-X-Deep_Learning_2026_2/Data/model/results/XGBoost/departure_t60/tuning/airline_holdout_lag0/inference_predictions.csv.gz"
+    },
+    "tuned_lag5": {
+      "days": 209,
+      "flights": 50305,
+      "daily_delay_mae_pp": 3.975229519936965,
+      "flight_delay_ap": 0.5567563077228914,
+      "actual_delay_pct": 21.98986184275917,
+      "predicted_delay_pct": 21.5972854535905,
+      "cancellation_ap": 0.1425518244580645,
+      "delay_minutes_mae_on_delayed_flights": 19.118975848822366,
+      "prediction_file": "/Users/ahngab/Desktop/AI-X-Deep_Learning_2026_2/Data/model/results/XGBoost/departure_t60/tuning/airline_holdout_lag5/inference_predictions.csv.gz"
+    },
+    "tuned_lag10": {
+      "days": 209,
+      "flights": 50305,
+      "daily_delay_mae_pp": 3.972500939395576,
+      "flight_delay_ap": 0.5530347642453017,
+      "actual_delay_pct": 21.98986184275917,
+      "predicted_delay_pct": 21.702713282843256,
+      "cancellation_ap": 0.13561312484518653,
+      "delay_minutes_mae_on_delayed_flights": 19.169098976028817,
+      "prediction_file": "/Users/ahngab/Desktop/AI-X-Deep_Learning_2026_2/Data/model/results/XGBoost/departure_t60/tuning/airline_holdout_lag10/inference_predictions.csv.gz"
+    }
+  },
+  "same_flights_and_labels_verified": true,
+  "lag_protocol": "Keep the selected zero-lag weights, calibration and cutoff. Add 5 or 10 minutes to the recorded event availability and recompute trailing inputs. Hold the 05:30 weather vintage and departure cohort fixed.",
+  "bootstrap": {
+    "method": "Paired moving-block percentile interval by service day",
+    "block_days": 7,
+    "draws": 1000,
+    "contrasts": [
+      {
+        "model": "tuned_lag0",
+        "compare_to": "prior_t60",
+        "ap_delta": 0.0025524192343872043,
+        "ap_delta_ci95": [
+          -0.0001125070357438723,
+          0.005104508032850112
+        ],
+        "daily_mae_delta_pp": -0.07099513108143807,
+        "daily_mae_delta_pp_ci95": [
+          -0.20177245744021655,
+          0.05470840637522132
+        ]
+      },
+      {
+        "model": "tuned_lag5",
+        "compare_to": "tuned_lag0",
+        "ap_delta": -0.0046912832255116,
+        "ap_delta_ci95": [
+          -0.006298627657104072,
+          -0.0029363278570448182
+        ],
+        "daily_mae_delta_pp": 0.028774896923813742,
+        "daily_mae_delta_pp_ci95": [
+          -0.003720356321224782,
+          0.05991598759271183
+        ]
+      },
+      {
+        "model": "tuned_lag10",
+        "compare_to": "tuned_lag0",
+        "ap_delta": -0.008412826703101284,
+        "ap_delta_ci95": [
+          -0.010733823437652511,
+          -0.0058740057023427385
+        ],
+        "daily_mae_delta_pp": 0.026046316382424717,
+        "daily_mae_delta_pp_ci95": [
+          -0.02488651121286901,
+          0.07633337078759447
+        ]
+      },
+      {
+        "model": "tuned_lag10",
+        "compare_to": "no_recent_ops",
+        "ap_delta": 0.05405448264501689,
+        "ap_delta_ci95": [
+          0.03951885180357933,
+          0.06788608922912309
+        ],
+        "daily_mae_delta_pp": -3.1895937311938645,
+        "daily_mae_delta_pp_ci95": [
+          -3.9836027373860854,
+          -2.4947800944088705
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # 최종 결합 변수사전과 상세 기록
 
-현재 데이터 경로·품질·한계는 [결합 데이터 README](../README.md), 실행은 [Combined 코드 README](../../../Code/EDA/Combined/README.md)를 확인하세요.
+현재 데이터 경로·품질·한계는 [결합 데이터 README](../README.md), 실행은 [Combined 코드 README](../../../EDA/Combined/README.md)를 확인하세요.
 
 - [최종 132열 변수사전](최종132열_변수사전.csv): 전체 열 설명
 - [신규 34개 변수 설명](물리통계시계열_신규34개변수.csv): 파생변수만 따로 설명한 사전이며 추가 병합용 데이터가 아닙니다.
@@ -90,7 +90,7 @@
 
 ```text
 Data/integrated/제주공항_최종결합_132열.csv
-Code/EDA/integrated/   # 파생 생성·EDA·점검 코드, requirements.txt
+EDA/integrated/   # 파생 생성·EDA·점검 코드, requirements.txt
 EDA/integrated/figures/  # 그래프 21개
 EDA/integrated/results/  # 집계 CSV 3개
 docs/최종132열_변수사전.csv

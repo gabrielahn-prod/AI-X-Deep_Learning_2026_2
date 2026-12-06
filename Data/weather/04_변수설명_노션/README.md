@@ -1,6 +1,6 @@
 # 기상·공항 운영 변수 설명과 작업 기록
 
-현재 데이터·해석은 [기상 데이터 README](../README.md), 실행은 [기상 코드 README](../../../Code/EDA/weather/README.md), 수정된 통합 분석은 [최종 결합 README](../../Combined/README.md)를 기준으로 확인합니다.
+현재 데이터·해석은 [기상 데이터 README](../README.md), 실행은 [기상 코드 README](../../../EDA/weather/README.md), 수정된 통합 분석은 [최종 결합 README](../../Combined/README.md)를 기준으로 확인합니다.
 
 변수사전: [03_기상공항_변수설명.csv](03_기상공항_변수설명.csv). 이 폴더에는 설명 자료만 두며 원본·피처 CSV는 상위의 전용 데이터 폴더에 있습니다.
 

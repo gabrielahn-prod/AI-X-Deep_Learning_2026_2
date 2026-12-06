@@ -1,0 +1,189 @@
+{
+  "experiment": "CJU departures at scheduled departure minus 60 minutes, same early-morning forecast and splits",
+  "data": {
+    "departure_rows": 339956,
+    "cohort_rows": 339144,
+    "labelled_rows": 331764,
+    "early_cutoffs_excluded": 812,
+    "already_departed_excluded_after_0530": 0,
+    "forecast": "Same 05:30-available forecast vintage for both variants; time-of-flight forecast retained",
+    "events": "Schedule plus validated signed delay reproduces the recorded actual time. Availability is assumed to equal event time plus the specified lag.",
+    "schedule": "Historical reconstructed schedule; no per-flight T-60 snapshots available",
+    "event_lag_minutes": 0,
+    "cutoff_rule": "Window start inclusive; cutoff exclusive",
+    "labels": "Existing status, delayed is more than 15 minutes where delay minutes are reliable",
+    "dynamic_columns": [
+      "t60_arr_30m_count",
+      "t60_arr_30m_delayed",
+      "t60_arr_30m_rate",
+      "t60_arr_60m_count",
+      "t60_arr_60m_delayed",
+      "t60_arr_60m_rate",
+      "t60_dep_30m_count",
+      "t60_dep_30m_delayed",
+      "t60_dep_30m_rate",
+      "t60_dep_60m_count",
+      "t60_dep_60m_delayed",
+      "t60_dep_60m_rate"
+    ],
+    "event_rows": {
+      "departure": 329452,
+      "arrival": 327736
+    }
+  },
+  "split": {
+    "mode": "ratio",
+    "unit": "timetable_rows_grouped_by_service_day",
+    "target_ratios": {
+      "train": 0.7,
+      "valid": 0.15,
+      "test": 0.15000000000000005
+    },
+    "partitions": {
+      "train": {
+        "role": "training",
+        "rows": 237401,
+        "actual_ratio": 0.7000005897200009,
+        "actual_dates": [
+          "2023-01-01",
+          "2025-09-25"
+        ]
+      },
+      "valid": {
+        "role": "test_for_selection_and_calibration",
+        "rows": 50872,
+        "actual_ratio": 0.15000117944000188,
+        "actual_dates": [
+          "2025-09-26",
+          "2026-04-25"
+        ]
+      },
+      "test": {
+        "role": "final_inference_holdout",
+        "rows": 50871,
+        "actual_ratio": 0.14999823083999717,
+        "actual_dates": [
+          "2026-04-26",
+          "2026-11-20"
+        ]
+      }
+    }
+  },
+  "validation_threshold_window": [
+    {
+      "model": "recent_ops",
+      "days": 43,
+      "flights": 9974,
+      "daily_delay_mae_pp": 4.680213107880477,
+      "flight_delay_ap": 0.5298994961030311,
+      "actual_delay_pct": 22.568678564267096,
+      "predicted_delay_pct": 20.896740609152797
+    },
+    {
+      "model": "morning_only",
+      "days": 43,
+      "flights": 9974,
+      "daily_delay_mae_pp": 7.820230149759648,
+      "flight_delay_ap": 0.44024234645874694,
+      "actual_delay_pct": 22.568678564267096,
+      "predicted_delay_pct": 19.398531832554642
+    }
+  ],
+  "holdout": [
+    {
+      "model": "recent_ops",
+      "days": 209,
+      "flights": 50305,
+      "daily_delay_mae_pp": 4.0174497540945895,
+      "flight_delay_ap": 0.5588951717140158,
+      "actual_delay_pct": 21.98986184275917,
+      "predicted_delay_pct": 21.048727699313588
+    },
+    {
+      "model": "morning_only",
+      "days": 209,
+      "flights": 50305,
+      "daily_delay_mae_pp": 7.162094670589441,
+      "flight_delay_ap": 0.49898028160028485,
+      "actual_delay_pct": 21.98986184275917,
+      "predicted_delay_pct": 19.63444886403141
+    }
+  ],
+  "holdout_delta_recent_minus_morning": {
+    "ap": 0.05991489011373097,
+    "daily_mae_pp": -3.1446449164948502,
+    "interval_method": "Percentile, paired moving-block bootstrap by service day",
+    "block_days": 7,
+    "draws": 1000,
+    "ap_95pct_ci": [
+      0.04513175719638813,
+      0.07436185061111475
+    ],
+    "daily_mae_pp_95pct_ci": [
+      -3.8454093659331243,
+      -2.5516267078647985
+    ]
+  },
+  "other_holdout_metrics": {
+    "morning_only": {
+      "delay_minutes_mae_on_delayed_flights": 20.434798454539354,
+      "cancellation_ap": 0.00975323622668697,
+      "cancellation_rate": 0.002802902295994434
+    },
+    "recent_ops": {
+      "delay_minutes_mae_on_delayed_flights": 19.069763623260343,
+      "cancellation_ap": 0.1448022896259672,
+      "cancellation_rate": 0.002802902295994434
+    }
+  },
+  "recent_operations_delay_importance": [
+    {
+      "feature": "t60_arr_60m_rate",
+      "gain": 380.5625
+    },
+    {
+      "feature": "t60_dep_60m_rate",
+      "gain": 209.16259765625
+    },
+    {
+      "feature": "t60_arr_30m_rate",
+      "gain": 114.97157287597656
+    },
+    {
+      "feature": "t60_arr_60m_count",
+      "gain": 67.05164337158203
+    },
+    {
+      "feature": "t60_arr_30m_count",
+      "gain": 32.391143798828125
+    },
+    {
+      "feature": "t60_dep_60m_delayed",
+      "gain": 28.04951858520508
+    },
+    {
+      "feature": "t60_dep_30m_rate",
+      "gain": 25.35281753540039
+    },
+    {
+      "feature": "t60_dep_60m_count",
+      "gain": 16.162256240844727
+    },
+    {
+      "feature": "t60_arr_60m_delayed",
+      "gain": 13.403124809265137
+    },
+    {
+      "feature": "t60_arr_30m_delayed",
+      "gain": 12.763935089111328
+    },
+    {
+      "feature": "t60_dep_30m_count",
+      "gain": 10.861786842346191
+    },
+    {
+      "feature": "t60_dep_30m_delayed",
+      "gain": 10.813834190368652
+    }
+  ]
+}
